@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import TrackedLink from "@/components/TrackedLink";
-import { LOGIN_URL } from "@/lib/app-url";
+import { useSignedIn } from "@/components/useSignedIn";
+import { DASHBOARD_URL, LOGIN_URL } from "@/lib/app-url";
 import { type FirstPurchaseOffer } from "@/lib/plans";
 import { whatsappUrl } from "@/lib/site-legal";
 import styles from "./CtaSection.module.css";
@@ -9,8 +12,10 @@ import styles from "./CtaSection.module.css";
  * The closing band, shared by the home and pricing pages. `offer` is the
  * first-purchase offer from the plans API (see lib/pricing-display.ts), null
  * whenever it is not live, in which case nothing here mentions anything free.
+ * A signed-in Studio gets the way to the dashboard instead.
  */
 export default function CtaSection({ offer }: { offer: FirstPurchaseOffer | null }) {
+  const signedIn = useSignedIn();
   return (
     <section className={styles.cta5}>
       <div className={styles.band}>
@@ -26,17 +31,19 @@ export default function CtaSection({ offer }: { offer: FirstPurchaseOffer | null
           </span>
         </h2>
         <p>
-          {offer
-            ? `Buy your first event and get ${offer.bonus_events} more free. Every feature included.`
-            : "Every feature included from your first event."}
+          {signedIn
+            ? "Every feature included."
+            : offer
+              ? `Buy your first event and get ${offer.bonus_events} more free. Every feature included.`
+              : "Every feature included from your first event."}
         </p>
         <TrackedLink
           className={styles.btn}
-          href={LOGIN_URL}
-          event="cta_click"
+          href={signedIn ? DASHBOARD_URL : LOGIN_URL}
+          event={signedIn ? "dashboard_click" : "cta_click"}
           eventParams={{ location: "bottom_cta" }}
         >
-          Claim your free event now!
+          {signedIn ? "Go to Dashboard" : "Claim your free event now!"}
           <span>
             <svg
               viewBox="0 0 18 18"

@@ -7,6 +7,7 @@ import ConsentBanner from "@/components/ConsentBanner";
 import ExclusiveOffer from "@/components/offer/ExclusiveOffer";
 import { getExclusiveCoupon } from "@/lib/vyavasth-api";
 import { CONSENT_BOOTSTRAP_SCRIPT, GTM_ID } from "@/lib/analytics";
+import { SIGNED_IN_BOOTSTRAP_SCRIPT } from "@/lib/signed-in-flag";
 import { SUPPORT_EMAIL, WHATSAPP_DISPLAY } from "@/lib/site-legal";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -126,8 +127,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // suppressHydrationWarning: the signed-in script may mark <html> before React arrives.
   return (
-    <html lang="en-IN" className={`${jakarta.variable} ${instrumentSerif.variable}`}>
+    <html lang="en-IN" className={`${jakarta.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       {GTM_ID && (
         <>
           {/* Consent defaults must be in the dataLayer before GTM loads. */}
@@ -142,6 +144,7 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
         />
+        <script dangerouslySetInnerHTML={{ __html: SIGNED_IN_BOOTSTRAP_SCRIPT }} />
         {/* The exclusive offer (top strip + pop-up), or nothing when none is live. */}
         <ExclusiveOffer coupon={await getExclusiveCoupon()} />
         {children}

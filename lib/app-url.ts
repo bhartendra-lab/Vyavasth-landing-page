@@ -7,6 +7,9 @@ export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://deliver.vyava
 /** Where "Log in" and the pay-per-event "Buy events" button go. */
 export const LOGIN_URL = `${APP_URL}/login`;
 
+/** Where the nav sends a Studio that is already signed in. */
+export const DASHBOARD_URL = `${APP_URL}/dashboard`;
+
 /**
  * Checkout link. The web app's /checkout reads `plan` (a plan _id) and `qty`.
  * Quantity is only carried when it is more than one. No coupon parameter.

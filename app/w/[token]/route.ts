@@ -26,7 +26,8 @@ export async function GET(request: Request, ctx: { params: Promise<{ token: stri
       const res = await fetch(url, {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${secret}` },
-        body: JSON.stringify({ token }),
+        // "website": this is the website button's link, so the CRM can tell it from the sign-in one
+        body: JSON.stringify({ token, via: "website" }),
         signal: AbortSignal.timeout(CRM_TIMEOUT_MS),
       });
       if (res.ok) campaign = ((await res.json()) as { campaign?: string | null }).campaign ?? null;

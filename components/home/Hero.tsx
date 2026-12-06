@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { type FirstPurchaseOffer } from "@/lib/plans";
 import { trackEvent } from "@/lib/analytics";
-import { LOGIN_URL } from "@/lib/app-url";
+import { DASHBOARD_URL, LOGIN_URL } from "@/lib/app-url";
+import { useSignedIn } from "@/components/useSignedIn";
 import { HERO_GUEST, HERO_TILES } from "@/lib/landing-content";
 import { startHero } from "./hero-engine";
 import styles from "./Hero.module.css";
@@ -78,9 +79,11 @@ export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
     );
   }, []);
 
-  // The main button always goes straight to the web app's login.
-  const cta = "Claim your free event now!";
-  const trust = offer
+  // The main button goes straight to the web app: login, or the dashboard for a
+  // signed-in Studio, who is shown no offer.
+  const signedIn = useSignedIn();
+  const cta = signedIn ? "Go to Dashboard" : "Claim your free event now!";
+  const trust = offer || signedIn
     ? "Every feature included."
     : "Every feature included from your first event.";
 
@@ -312,8 +315,8 @@ export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
           <div className={styles["cta-row"]}>
             <Link
               className={styles.cta}
-              href={LOGIN_URL}
-              onClick={() => trackEvent("cta_click", { location: "hero" })}
+              href={signedIn ? DASHBOARD_URL : LOGIN_URL}
+              onClick={() => trackEvent(signedIn ? "dashboard_click" : "cta_click", { location: "hero" })}
             >
               <span>{cta}</span>
               <span className={styles.arr}>

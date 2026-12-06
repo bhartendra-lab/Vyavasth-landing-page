@@ -8,7 +8,7 @@
 /* Home only: the pill drops in once, as in the hero prototype. */
 .intro{opacity:0;transform:translateY(-24px);animation:navIn .9s var(--ease) .15s forwards}
 @keyframes navIn{to{opacity:1;transform:none}}
-.logo{display:flex;align-items:center;height:26px}
+.logo{flex:none;display:flex;align-items:center;height:26px}
 .logo img{height:26px;width:auto;display:block}
 .links{display:flex;gap:26px;margin-left:10px;font-size:14.5px;font-weight:600;color:#4a3229}
 .links a{position:relative;padding:6px 0}
@@ -30,7 +30,7 @@
 .links .ddBox a.ddAll{margin-top:4px;border-top:1px solid #f0e3dc;border-radius:0 0 12px 12px;color:var(--terra-dk)}
 .sp{flex:1}
 .login{font-size:14.5px;font-weight:600;color:#4a3229;padding:8px 6px}
-.go{height:42px;padding:0 20px;border-radius:999px;background:var(--terra);color:#fff;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(194,90,58,.42);transition:transform .25s var(--ease),background .25s}
+.go{white-space:nowrap;height:42px;padding:0 20px;border-radius:999px;background:var(--terra);color:#fff;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(194,90,58,.42);transition:transform .25s var(--ease),background .25s}
 .go:hover{transform:translateY(-2px) scale(1.03);background:var(--terra-hot)}
 .burger{display:none;width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;cursor:pointer}
 .burger i{display:block;width:18px;height:2px;border-radius:2px;background:#4a3229;box-shadow:0 6px 0 #4a3229,0 -6px 0 #4a3229}
@@ -59,6 +59,10 @@
   .drawerNav .sub{display:flex;flex-direction:column;gap:2px;margin:0 0 6px 18px;padding-left:10px;border-left:1px solid #f0e3dc}
   .drawerNav .sub a.item{min-height:42px;font-size:15.5px;font-weight:600}
   .drawerNav a.drawerGo{margin-top:14px;justify-content:center;height:50px;border-radius:999px;background:var(--terra);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;box-shadow:0 6px 16px rgba(194,90,58,.42)}
+}
+/* The narrowest phones: "Go to Dashboard" has to fit between logo and menu. */
+@media (max-width:360px){
+  .nav .go{padding:0 10px;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){
   .ddPanel,.caret{transition:none}

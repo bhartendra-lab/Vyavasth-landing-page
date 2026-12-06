@@ -6,7 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, X } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { LOGIN_URL } from "@/lib/app-url";
+import { DASHBOARD_URL, LOGIN_URL } from "@/lib/app-url";
+import { useSignedIn } from "./useSignedIn";
 import styles from "./Nav.module.css";
 
 const NAV_LINKS = [
@@ -19,6 +20,10 @@ export type FeatureLink = { label: string; href: string };
 export default function NavClient({ featureLinks }: { featureLinks: FeatureLink[] }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const signedIn = useSignedIn();
+  const action = signedIn
+    ? { label: "Go to Dashboard", href: DASHBOARD_URL, event: "dashboard_click" }
+    : { label: "Log in", href: LOGIN_URL, event: "login_click" };
   // The drawer is open only for the path it was opened on, so navigating
   // closes it without an effect.
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -142,10 +147,10 @@ export default function NavClient({ featureLinks }: { featureLinks: FeatureLink[
         {/* The only action in the bar, so it takes the primary button style. */}
         <a
           className={styles.go}
-          href={LOGIN_URL}
-          onClick={() => trackEvent("login_click", { location: "nav" })}
+          href={action.href}
+          onClick={() => trackEvent(action.event, { location: "nav" })}
         >
-          Log in
+          {action.label}
         </a>
         <button
           type="button"
@@ -215,10 +220,10 @@ export default function NavClient({ featureLinks }: { featureLinks: FeatureLink[
           ))}
           <a
             className={styles.drawerGo}
-            href={LOGIN_URL}
-            onClick={() => trackEvent("login_click", { location: "nav_drawer" })}
+            href={action.href}
+            onClick={() => trackEvent(action.event, { location: "nav_drawer" })}
           >
-            Log in
+            {action.label}
           </a>
         </nav>
       </div>

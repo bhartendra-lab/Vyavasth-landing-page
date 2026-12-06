@@ -136,3 +136,9 @@ body {
     transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
+
+/* A signed-in Studio is shown no offer. This covers the moment before React
+   removes the server-rendered strip (SIGNED_IN_BOOTSTRAP_SCRIPT). */
+html:root[data-signed-in]{--offer-h:0px}
+html[data-signed-in] body{padding-top:0}
+html[data-signed-in] [data-exclusive-offer]{display:none}

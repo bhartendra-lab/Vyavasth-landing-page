@@ -15,6 +15,7 @@ import {
   urgencyLabel,
   type ExclusiveCoupon,
 } from "@/lib/exclusive-offer";
+import { readSignedIn, useSignedIn } from "../useSignedIn";
 import styles from "./ExclusiveOffer.module.css";
 
 /* Storage can be missing or throw (private windows, blocked site data). The
@@ -39,6 +40,8 @@ function writeFlag(store: "local" | "session", key: string) {
  * POPUP_DELAY_MS after the page opens, once per visit. Both show the same
  * coupon, from GET /billing/coupons/exclusive (fetched by the layout).
  *
+ * A signed-in Studio sees neither.
+ *
  * While the strip is up it sets --offer-h on the page, which moves the fixed
  * nav down by the strip's height.
  */
@@ -48,7 +51,8 @@ export default function ExclusiveOffer({ coupon }: { coupon: ExclusiveCoupon | n
   // One clock reading per page view. The page can be served from cache after
   // the offer ended, so it is checked here too, not only by the API.
   const [now] = useState(() => Date.now());
-  const live = isShowableOffer(coupon, now);
+  const signedIn = useSignedIn();
+  const live = isShowableOffer(coupon, now) && !signedIn;
   const code = coupon?.code ?? "";
   // Closed earlier in this browser? Read after hydration (the server renders it open).
   const closedBefore = useSyncExternalStore(noSubscribe, () => readFlag("local", bannerDismissKey(code)), () => false);
@@ -56,8 +60,14 @@ export default function ExclusiveOffer({ coupon }: { coupon: ExclusiveCoupon | n
   const [popupOpen, setPopupOpen] = useState(false);
   const bannerOpen = !closedBefore && !closedNow;
 
+  // Keeps the pre-paint mark true after a sign-in or sign-out in another tab.
+  // Reads the cookie itself: during hydration `signedIn` is still false.
   useEffect(() => {
-    if (!live) return;
+    document.documentElement.toggleAttribute("data-signed-in", readSignedIn());
+  }, [signedIn]);
+
+  useEffect(() => {
+    if (!live || readSignedIn()) return;
     if (readFlag("session", popupSeenKey(code))) return;
     const timer = window.setTimeout(() => {
       setPopupOpen(true);
@@ -100,7 +110,7 @@ function Banner({ coupon, now, onClose, onClaim }: OfferProps) {
     <>
       {/* Moves the page, and the fixed nav (Nav.module.css), below the strip while it is up. */}
       <style>{`:root{--offer-h:40px}@media (max-width:820px){:root{--offer-h:44px}}body{padding-top:var(--offer-h)}`}</style>
-      <aside className={styles.banner} aria-label="Exclusive offer">
+      <aside className={styles.banner} aria-label="Exclusive offer" data-exclusive-offer="">
         <div className={styles.bannerShine} aria-hidden />
         <div className={styles.bannerRow}>
           <span className={styles.badge}>

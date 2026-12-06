@@ -7,6 +7,7 @@ import { OWNER_PHOTOS, STUDIOS, type ImageSlot } from "@/lib/landing-content";
 import { formatCount, formatInr, formatListPrice, formatStorage } from "@/lib/plans";
 import { gstSummary, type HomeFigures } from "@/lib/pricing-display";
 import { whatsappUrl } from "@/lib/site-legal";
+import { useSignedIn } from "@/components/useSignedIn";
 import styles from "./Proof.module.css";
 
 const cx = (...c: Array<string | false | undefined>) => c.filter(Boolean).join(" ");
@@ -123,7 +124,9 @@ export default function Proof({ figures }: { figures: HomeFigures }) {
     return () => io.disconnect();
   }, []);
 
-  const { firstPurchaseOffer: offer, eventPrice, eventGstInclusive, lowestStorage } = figures;
+  const { firstPurchaseOffer, eventPrice, eventGstInclusive, lowestStorage } = figures;
+  const signedIn = useSignedIn();
+  const offer = signedIn ? null : firstPurchaseOffer;
   const hasWays = eventPrice !== null || lowestStorage !== null;
   // One sentence on GST from the plans' own gst_inclusive switch (the same
   // sentence the pricing page opens with): which prices include GST and which
@@ -192,8 +195,8 @@ export default function Proof({ figures }: { figures: HomeFigures }) {
           }
         />
 
-        {/* The first-purchase offer while the plans API says it is live;
-            otherwise the plain pay-per-event price. Nothing here is free at
+        {/* The first-purchase offer while the plans API says it is live and the
+            visitor is signed out; otherwise the plain pay-per-event price. Nothing here is free at
             signup, so nothing here says "start free". */}
         <article className={cx(styles.c, styles.t, styles.price)} data-card="">
           {offer ? (

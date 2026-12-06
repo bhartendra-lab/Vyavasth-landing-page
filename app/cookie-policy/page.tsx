@@ -87,8 +87,8 @@ export default function CookiePolicyPage() {
           2. Cookies on the Studio dashboard
         </h2>
         <p>
-          The dashboard (used by Studios and their Members) sets a single
-          first-party cookie, plus cookies that Google sets during sign-in:
+          The dashboard (used by Studios and their Members) sets two
+          first-party cookies, plus cookies that Google sets during sign-in:
         </p>
         <CookieTable
           rows={[
@@ -97,7 +97,14 @@ export default function CookiePolicyPage() {
               purpose:
                 "Keeps a signed-in Member authenticated by holding the session token (a JWT). Strictly necessary.",
               type: "First-party, essential",
-              duration: "7 days",
+              duration: "400 days, renewed while you use the dashboard",
+            },
+            {
+              name: "vy_signed_in",
+              purpose:
+                "Lets our website (www.vyavasth.in) show a “Go to Dashboard” button to a signed-in Member. It holds no personal data or session token and is removed on sign-out.",
+              type: "First-party, functional",
+              duration: "400 days",
             },
             {
               name: "Google account cookies",
