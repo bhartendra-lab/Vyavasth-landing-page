@@ -6,7 +6,7 @@ import Link from "next/link";
 import { type FirstPurchaseOffer } from "@/lib/plans";
 import { trackEvent } from "@/lib/analytics";
 import { DASHBOARD_URL, LOGIN_URL } from "@/lib/app-url";
-import { useSignedIn } from "@/components/useSignedIn";
+import { useOffersHidden, useSignedIn } from "@/components/useSignedIn";
 import { HERO_GUEST, HERO_TILES } from "@/lib/landing-content";
 import { startHero } from "./hero-engine";
 import styles from "./Hero.module.css";
@@ -80,10 +80,13 @@ export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
   }, []);
 
   // The main button goes straight to the web app: login, or the dashboard for a
-  // signed-in Studio, who is shown no offer.
+  // signed-in Studio, who is shown no offer. A browser the dashboard told to show
+  // none (an existing customer, a referred studio) or that came with a referral
+  // link gets the same plain button and no free event.
   const signedIn = useSignedIn();
-  const cta = signedIn ? "Go to Dashboard" : "Claim your free event now!";
-  const trust = offer || signedIn
+  const offersHidden = useOffersHidden();
+  const cta = signedIn ? "Go to Dashboard" : offersHidden ? "Get started" : "Claim your free event now!";
+  const trust = (offer && !offersHidden) || signedIn
     ? "Every feature included."
     : "Every feature included from your first event.";
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Gift,
+  Sparkles,
   Images,
   MessageCircle,
   type LucideIcon,
@@ -25,7 +25,7 @@ const TITLE = `Welcome: Vyavasth at ${WELCOME_EVENT.name}`;
 // can't export this; keep the two in sync).
 const TAGLINE = "AI event galleries, delivered during the event.";
 const DESCRIPTION =
-  "Get your event photos, claim the Photo Fair offer, and chat with the Vyavasth team.";
+  "Get your event photos, see how studios use Vyavasth, and chat with the Vyavasth team.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -38,10 +38,10 @@ type Card = { Icon: LucideIcon; title: string; subtitle: string; href: string };
 
 // Link targets are unchanged from the original page. A card is live when its
 // link is ready (isLinkReady); otherwise it renders closed, as a quiet badge.
-const CLAIM_OFFER: Card = {
-  Icon: Gift,
-  title: "Claim Photo Fair Offer",
-  subtitle: "Studios: Buy 1 event, Get 2 FREE.",
+const EXPLORE_STUDIOS: Card = {
+  Icon: Sparkles,
+  title: "Explore Vyavasth for studios",
+  subtitle: "See how studios deliver photos during the event.",
   href: WELCOME_EVENT.offerUrl,
 };
 const SECONDARY: Card[] = [
@@ -119,7 +119,7 @@ export default function WelcomePage() {
           </header>
 
           <div className={styles.cards}>
-            <WelcomeCard card={CLAIM_OFFER} primary />
+            <WelcomeCard card={EXPLORE_STUDIOS} primary />
             <div className={styles.pair}>
               {SECONDARY.map((card) => (
                 <WelcomeCard key={card.title} card={card} />

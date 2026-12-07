@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import TrackedLink from "@/components/TrackedLink";
-import { useSignedIn } from "@/components/useSignedIn";
+import { useOffersHidden, useSignedIn } from "@/components/useSignedIn";
 import { DASHBOARD_URL, LOGIN_URL } from "@/lib/app-url";
 import { type FirstPurchaseOffer } from "@/lib/plans";
 import { whatsappUrl } from "@/lib/site-legal";
@@ -16,6 +16,8 @@ import styles from "./CtaSection.module.css";
  */
 export default function CtaSection({ offer }: { offer: FirstPurchaseOffer | null }) {
   const signedIn = useSignedIn();
+  // Signed in, told to show no offers, or arrived with a referral link: no free event.
+  const offersHidden = useOffersHidden();
   return (
     <section className={styles.cta5}>
       <div className={styles.band}>
@@ -33,7 +35,7 @@ export default function CtaSection({ offer }: { offer: FirstPurchaseOffer | null
         <p>
           {signedIn
             ? "Every feature included."
-            : offer
+            : offer && !offersHidden
               ? `Buy your first event and get ${offer.bonus_events} more free. Every feature included.`
               : "Every feature included from your first event."}
         </p>
@@ -43,7 +45,7 @@ export default function CtaSection({ offer }: { offer: FirstPurchaseOffer | null
           event={signedIn ? "dashboard_click" : "cta_click"}
           eventParams={{ location: "bottom_cta" }}
         >
-          {signedIn ? "Go to Dashboard" : "Claim your free event now!"}
+          {signedIn ? "Go to Dashboard" : offersHidden ? "Get started" : "Claim your free event now!"}
           <span>
             <svg
               viewBox="0 0 18 18"

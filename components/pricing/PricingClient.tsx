@@ -32,6 +32,7 @@ import {
 import { trackEvent } from "@/lib/analytics";
 import { LOGIN_URL, buildCheckoutHref } from "@/lib/app-url";
 import { whatsappUrl } from "@/lib/site-legal";
+import { useOffersHidden } from "@/components/useSignedIn";
 import PricingErrorFallback from "./PricingErrorFallback";
 import styles from "./pricing.module.css";
 
@@ -93,7 +94,10 @@ export default function PricingClient({ plans }: { plans: Plan[] }) {
   const lowest = useMemo(() => lowestYearlyTier(plans), [plans]);
   // The first-purchase offer (null whenever the API says it is not live) and
   // the terms behind "T&C apply": the same lines the app's terms dialog shows.
-  const offer = useMemo(() => firstPurchaseOfferOf(eventPlan), [eventPlan]);
+  // Nothing free is shown to a browser that sees no offers (signed in, an
+  // existing customer, a referred studio, a referral visit).
+  const offersHidden = useOffersHidden();
+  const offer = useMemo(() => (offersHidden ? null : firstPurchaseOfferOf(eventPlan)), [eventPlan, offersHidden]);
   const terms = useMemo(() => payPerEventTerms(eventPlan), [eventPlan]);
   const unit = eventPlan?.event_unit_price ?? 0;
   // The GST switch (gst_inclusive on each plan, from the database). A price

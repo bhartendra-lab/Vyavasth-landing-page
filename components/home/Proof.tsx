@@ -7,7 +7,7 @@ import { OWNER_PHOTOS, STUDIOS, type ImageSlot } from "@/lib/landing-content";
 import { formatCount, formatInr, formatListPrice, formatStorage } from "@/lib/plans";
 import { gstSummary, type HomeFigures } from "@/lib/pricing-display";
 import { whatsappUrl } from "@/lib/site-legal";
-import { useSignedIn } from "@/components/useSignedIn";
+import { useOffersHidden } from "@/components/useSignedIn";
 import styles from "./Proof.module.css";
 
 const cx = (...c: Array<string | false | undefined>) => c.filter(Boolean).join(" ");
@@ -125,8 +125,9 @@ export default function Proof({ figures }: { figures: HomeFigures }) {
   }, []);
 
   const { firstPurchaseOffer, eventPrice, eventGstInclusive, lowestStorage } = figures;
-  const signedIn = useSignedIn();
-  const offer = signedIn ? null : firstPurchaseOffer;
+  // No offer for a signed-in Studio, one told to show none, or a referral visit.
+  const offersHidden = useOffersHidden();
+  const offer = offersHidden ? null : firstPurchaseOffer;
   const hasWays = eventPrice !== null || lowestStorage !== null;
   // One sentence on GST from the plans' own gst_inclusive switch (the same
   // sentence the pricing page opens with): which prices include GST and which

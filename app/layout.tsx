@@ -5,6 +5,7 @@ import { PAGE_META } from "@/lib/page-meta";
 import { GoogleTagManager } from "@next/third-parties/google";
 import ConsentBanner from "@/components/ConsentBanner";
 import ExclusiveOffer from "@/components/offer/ExclusiveOffer";
+import ReferralVisit from "@/components/ReferralVisit";
 import { getExclusiveCoupon } from "@/lib/vyavasth-api";
 import { CONSENT_BOOTSTRAP_SCRIPT, GTM_ID } from "@/lib/analytics";
 import { SIGNED_IN_BOOTSTRAP_SCRIPT } from "@/lib/signed-in-flag";
@@ -147,6 +148,8 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: SIGNED_IN_BOOTSTRAP_SCRIPT }} />
         {/* The exclusive offer (top strip + pop-up), or nothing when none is live. */}
         <ExclusiveOffer coupon={await getExclusiveCoupon()} />
+        {/* A ?ref= visit: kept, no offer, and the dashboard links carry it on. */}
+        <ReferralVisit />
         {children}
         <ConsentBanner />
       </body>
