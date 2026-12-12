@@ -82,7 +82,9 @@ export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
   // The main button goes straight to the web app: login, or the dashboard for a
   // signed-in Studio, who is shown no offer.
   const signedIn = useSignedIn();
-  const cta = signedIn ? "Go to Dashboard" : "Claim your free event now!";
+  // The free-event line shows only while the plans API says the offer is live,
+  // so ending the offer in the database updates this button too.
+  const cta = signedIn ? "Go to Dashboard" : offer ? "Claim your free event now!" : "Start delivering";
   const trust = offer || signedIn
     ? "Every feature included."
     : "Every feature included from your first event.";

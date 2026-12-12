@@ -84,7 +84,8 @@ const V = {
   support: "WhatsApp and phone.",
 };
 
-const vsTitle = (n: string) => `Vyavasth vs ${n}: price with GST and features (2026)`;
+// Leads with "<name> alternative": that is how studios unhappy with a tool search.
+const vsTitle = (n: string) => `${n} alternative: Vyavasth vs ${n}, GST prices 2026`;
 
 export const COMPETITORS: Competitor[] = [
   // ───────────────────────────── Kwikpic ─────────────────────────────
@@ -102,7 +103,7 @@ export const COMPETITORS: Competitor[] = [
     title: vsTitle("Kwikpic"),
     metaDescription:
       "Vyavasth vs Kwikpic for Indian wedding studios: yearly prices with GST, photo limits, album selection, watermarks and face search.",
-    h1: "Vyavasth vs Kwikpic",
+    h1: "Kwikpic alternative: Vyavasth vs Kwikpic",
     verdict:
       "Kwikpic sells photos the way telecom companies sell data: a pack of 20,000, a reuse allowance of twice that, and a bigger pack when it runs out. Client favourites start on Standard, the watermark costs ₹1,000 extra there, and instant upload from the camera waits until Premium at ₹28,990 + GST. Vyavasth sells GB you can empty and refill as often as you like, with album selection, watermarks and live upload on every plan from the first rupee.",
     pricingModel:
@@ -165,7 +166,7 @@ export const COMPETITORS: Competitor[] = [
     title: vsTitle("FotoOwl"),
     metaDescription:
       "Vyavasth vs FotoOwl for Indian wedding studios: yearly prices, storage, album selection, camera upload and extras like photo selling and reels.",
-    h1: "Vyavasth vs FotoOwl",
+    h1: "FotoOwl alternative: Vyavasth vs FotoOwl",
     verdict:
       "FotoOwl sells storage, with photo selling and auto-generated reels as add-ons: tools built for a different job than getting a wedding album finished. Read the small print on the Biker plan: the headline 700 GB is 500 GB for live galleries and 200 GB of \"passive\" storage, and the pricing page never says whether GST goes on top. Vyavasth's storage prices include GST, it sells single events, and its album selection is built for Indian families: a collection for each album with the album size you set, bride and groom side filters, and Locate Originals for the editor.",
     pricingModel:
@@ -223,7 +224,7 @@ export const COMPETITORS: Competitor[] = [
     title: vsTitle("Samaro"),
     metaDescription:
       "Vyavasth vs Samaro for Indian wedding studios: yearly prices with GST, storage, album selection, AI culling and editing, camera to cloud.",
-    h1: "Vyavasth vs Samaro",
+    h1: "Samaro alternative: Vyavasth vs Samaro",
     verdict:
       "Samaro wants to run your whole studio: AI culling, AI editing, album design, invites and a WhatsApp bot. If what you need is guests getting their photos and the couple finishing the album, it is a cockpit for a trip to the market. Its pricing page shows a struck-out price, a sale price and a discount code, all plus taxes, so the number you see is rarely the invoice you get. Vyavasth does delivery and album selection completely, costs less per GB once GST is counted, and the price on our page is the price you pay.",
     pricingModel:
@@ -285,7 +286,7 @@ export const COMPETITORS: Competitor[] = [
     title: vsTitle("PicPapaya"),
     metaDescription:
       "Vyavasth vs PicPapaya for Indian wedding studios: yearly prices, storage, face search, album selection and branding, and where each one is better.",
-    h1: "Vyavasth vs PicPapaya",
+    h1: "PicPapaya alternative: Vyavasth vs PicPapaya",
     verdict:
       "PicPapaya is a face search gallery, and that is where it stops. Then the wedding ends and the real work starts. Its India page lists no album selection, so the months of \"which 300 photos go in the album?\" are still yours to run on WhatsApp. Vyavasth covers what happens after the wedding too: collections for each album, side filters, Locate Originals and a Google review prompt.",
     pricingModel:
@@ -342,7 +343,7 @@ export const COMPETITORS: Competitor[] = [
     title: vsTitle("FaceSnap"),
     metaDescription:
       "Vyavasth vs FaceSnap for Indian wedding studios: yearly prices with GST, image limits, album selection, watermarks and face search.",
-    h1: "Vyavasth vs FaceSnap",
+    h1: "FaceSnap alternative: Vyavasth vs FaceSnap",
     verdict:
       "FaceSnap's ₹2,990 Standard plan comes with 25,000 active images and no watermark, so your best shots of the season travel the internet without your name on them. Album selection is not on its pricing page. Vyavasth puts your watermark and album selection on every plan, including a single event.",
     pricingModel:
@@ -397,7 +398,7 @@ export const COMPETITORS: Competitor[] = [
     title: vsTitle("Pixieset"),
     metaDescription:
       "Vyavasth vs Pixieset for Indian wedding studios: prices in rupees vs US dollars, face search, QR sharing, album selection and print store.",
-    h1: "Vyavasth vs Pixieset",
+    h1: "Pixieset alternative: Vyavasth vs Pixieset",
     verdict:
       "Pixieset was made in Vancouver for portrait sessions and print sales. It shows its prices in US dollars when you open it from India, and its gallery and pricing pages say nothing about face search or QR codes. That is fine for a family of four. At a 600-guest sangeet it means 600 people scrolling through 8,000 photos looking for themselves. Vyavasth is built for that night: one QR, one selfie, rupee pricing with GST included, and album selection both families can work in.",
     pricingModel:
@@ -451,7 +452,7 @@ export const COMPETITORS: Competitor[] = [
     title: vsTitle("Pic-Time"),
     metaDescription:
       "Vyavasth vs Pic-Time for Indian wedding studios: prices in rupees vs US dollars, selfie search, print store, album selection and where each one is better.",
-    h1: "Vyavasth vs Pic-Time",
+    h1: "Pic-Time alternative: Vyavasth vs Pic-Time",
     verdict:
       "Pic-Time is built to sell prints and products: 30+ labs, an album builder, marketing automations. Face search sits only on the top Advanced plan at US$42 a month, billed in dollars. Vyavasth has face search on every plan, including pay per event, priced in rupees, and is built around Indian weddings: live delivery to hundreds of guests and album selection by both families.",
     pricingModel:
@@ -502,7 +503,7 @@ export const COMPETITORS: Competitor[] = [
     title: vsTitle("Camtom"),
     metaDescription:
       "Vyavasth vs Camtom for Indian studios: yearly price, photo selection, face recognition, CRM and billing tools and gallery experience.",
-    h1: "Vyavasth vs Camtom",
+    h1: "Camtom alternative: Vyavasth vs Camtom",
     verdict:
       "Camtom calls itself \"order management software\": quotations, billing, order booking and expenses. What it does not sell is a premium wedding gallery: its home page says photos are kept with Google Cloud and Google Drive without saying how they are served when 500 guests open the link at once. Vyavasth is the gallery your guests see and remember your studio by: live delivery, face search on every plan, collections for each album and a Google review prompt.",
     pricingModel:
