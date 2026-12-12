@@ -81,6 +81,10 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   metadataBase: new URL("https://vyavasth.in"),
+  // Google Search Console ownership check (URL-prefix property https://vyavasth.in/).
+  verification: {
+    google: "3HK8Zf7QPGRyxJ2nXPZ7vTq4Ojw0cA84DtelgweH22s",
+  },
   alternates: {
     canonical: "/",
   },

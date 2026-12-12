@@ -45,7 +45,7 @@ export default function CtaSection({ offer }: { offer: FirstPurchaseOffer | null
           event={signedIn ? "dashboard_click" : "cta_click"}
           eventParams={{ location: "bottom_cta" }}
         >
-          {signedIn ? "Go to Dashboard" : offersHidden ? "Get started" : "Claim your free event now!"}
+          {signedIn ? "Go to Dashboard" : offer && !offersHidden ? "Claim your free event now!" : "Get started"}
           <span>
             <svg
               viewBox="0 0 18 18"

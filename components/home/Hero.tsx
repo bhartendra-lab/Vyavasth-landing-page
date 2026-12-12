@@ -85,7 +85,9 @@ export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
   // link gets the same plain button and no free event.
   const signedIn = useSignedIn();
   const offersHidden = useOffersHidden();
-  const cta = signedIn ? "Go to Dashboard" : offersHidden ? "Get started" : "Claim your free event now!";
+  // The free-event line shows only while the plans API says the offer is live,
+  // so ending the offer in the database updates this button too.
+  const cta = signedIn ? "Go to Dashboard" : offer && !offersHidden ? "Claim your free event now!" : "Get started";
   const trust = (offer && !offersHidden) || signedIn
     ? "Every feature included."
     : "Every feature included from your first event.";
