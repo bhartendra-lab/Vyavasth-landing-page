@@ -32,6 +32,7 @@ import {
 import { trackEvent } from "@/lib/analytics";
 import { LOGIN_URL, buildCheckoutHref } from "@/lib/app-url";
 import { whatsappUrl } from "@/lib/site-legal";
+import { useOffersHidden } from "@/components/useSignedIn";
 import PricingErrorFallback from "./PricingErrorFallback";
 import { eventOfferTag, type PublicCoupon } from "@/lib/promo";
 import styles from "./pricing.module.css";
@@ -94,8 +95,13 @@ export default function PricingClient({ plans, eventOffers = [] }: { plans: Plan
   const lowest = useMemo(() => lowestYearlyTier(plans), [plans]);
   // The first-purchase offer (null whenever the API says it is not live) and
   // the terms behind "T&C apply": the same lines the app's terms dialog shows.
-  const offer = useMemo(() => firstPurchaseOfferOf(eventPlan), [eventPlan]);
+  // Nothing free is shown to a browser that sees no offers (signed in, an
+  // existing customer, a referred studio, a referral visit).
+  const offersHidden = useOffersHidden();
+  const offer = useMemo(() => (offersHidden ? null : firstPurchaseOfferOf(eventPlan)), [eventPlan, offersHidden]);
   // The showcased event offer's label ("Buy 5 get 2 free"), from the database.
+  // Shown to every visitor: a bulk offer is open to customers and referred
+  // studios alike (backend docs/OFFERS.md), unlike the free first event.
   const [now] = useState(() => Date.now());
   const offerTag = useMemo(() => eventOfferTag(eventOffers, now), [eventOffers, now]);
   const terms = useMemo(() => payPerEventTerms(eventPlan), [eventPlan]);

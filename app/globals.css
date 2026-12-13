@@ -142,3 +142,9 @@ body {
 html:root[data-signed-in]{--offer-h:0px}
 html[data-signed-in] body{padding-top:0}
 html[data-signed-in] [data-exclusive-offer]{display:none}
+
+/* The same for a browser told to show no offers: an existing customer, a
+   referred studio, or a visit that came with a referral link (data-no-offers). */
+html:root[data-no-offers]{--offer-h:0px}
+html[data-no-offers] body{padding-top:0}
+html[data-no-offers] [data-exclusive-offer]{display:none}

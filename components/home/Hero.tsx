@@ -8,7 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import { DASHBOARD_URL } from "@/lib/app-url";
 import { type ExclusiveCoupon } from "@/lib/exclusive-offer";
 import { mainCta } from "@/lib/promo";
-import { useSignedIn } from "@/components/useSignedIn";
+import { useOffersHidden, useSignedIn } from "@/components/useSignedIn";
 import { HERO_GUEST, HERO_TILES } from "@/lib/landing-content";
 import { startHero } from "./hero-engine";
 import styles from "./Hero.module.css";
@@ -84,11 +84,15 @@ export default function Hero({ offer, exclusive = null }: { offer: FirstPurchase
   // The main button: the dashboard for a signed-in Studio, who is shown no
   // offer. Otherwise it claims the exclusive offer while one is live (in its own
   // words, from the database), and is "See pricing" while none is (lib/promo.ts).
+  // A browser the dashboard told to show none (an existing customer, a referred
+  // studio) or that came with a referral link never gets the free event: it is
+  // sent to pricing like everyone else while no offer is live.
   const signedIn = useSignedIn();
+  const offersHidden = useOffersHidden();
   const [now] = useState(() => Date.now());
-  const main = mainCta(exclusive, now);
+  const main = mainCta(offersHidden ? null : exclusive, now);
   const cta = signedIn ? "Go to Dashboard" : main.label;
-  const trust = offer || signedIn
+  const trust = (offer && !offersHidden) || signedIn
     ? "Every feature included."
     : "Every feature included from your first event.";
 

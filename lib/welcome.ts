@@ -10,7 +10,7 @@ export const WELCOME_EVENT = {
   /** Vyavasth event gallery link for this event. Empty string = not set yet. */
   galleryUrl: "https://deliver.vyavasth.in/event/bhopal-photofair-2026-W9POsi",
 
-  /** Photo Fair offer landing link, tagged for QR tracking. Empty string = not set yet. */
+  /** Link for studios from the booth (the website), tagged for QR tracking. Not an offer: the Photo Fair offer is over. Empty string = not set yet. */
   offerUrl:
     "https://www.vyavasth.in/?utm_source=welcome&utm_medium=qr&utm_campaign=bhopal-photo-fair-2026",
 

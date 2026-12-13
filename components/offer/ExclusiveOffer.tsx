@@ -15,7 +15,7 @@ import {
   urgencyLabel,
   type ExclusiveCoupon,
 } from "@/lib/exclusive-offer";
-import { readSignedIn, useSignedIn } from "../useSignedIn";
+import { readNoOffersOrRef, readOffersHidden, readSignedIn, useOffersHidden } from "../useSignedIn";
 import styles from "./ExclusiveOffer.module.css";
 
 /* Storage can be missing or throw (private windows, blocked site data). The
@@ -40,7 +40,10 @@ function writeFlag(store: "local" | "session", key: string) {
  * POPUP_DELAY_MS after the page opens, once per visit. Both show the same
  * coupon, from GET /billing/coupons/exclusive (fetched by the layout).
  *
- * A signed-in Studio sees neither.
+ * Neither is shown to a signed-in Studio, to one the dashboard marked "no
+ * offers" (an existing customer, or one that was referred), or to a visitor who
+ * came with a referral link (?ref=): the free first event is only for a new
+ * studio that came on its own.
  *
  * While the strip is up it sets --offer-h on the page, which moves the fixed
  * nav down by the strip's height.
@@ -51,8 +54,8 @@ export default function ExclusiveOffer({ coupon }: { coupon: ExclusiveCoupon | n
   // One clock reading per page view. The page can be served from cache after
   // the offer ended, so it is checked here too, not only by the API.
   const [now] = useState(() => Date.now());
-  const signedIn = useSignedIn();
-  const live = isShowableOffer(coupon, now) && !signedIn;
+  const offersHidden = useOffersHidden();
+  const live = isShowableOffer(coupon, now) && !offersHidden;
   const code = coupon?.code ?? "";
   // Closed earlier in this browser? Read after hydration (the server renders it open).
   const closedBefore = useSyncExternalStore(noSubscribe, () => readFlag("local", bannerDismissKey(code)), () => false);
@@ -60,14 +63,16 @@ export default function ExclusiveOffer({ coupon }: { coupon: ExclusiveCoupon | n
   const [popupOpen, setPopupOpen] = useState(false);
   const bannerOpen = !closedBefore && !closedNow;
 
-  // Keeps the pre-paint mark true after a sign-in or sign-out in another tab.
-  // Reads the cookie itself: during hydration `signedIn` is still false.
+  // Keeps the pre-paint marks true after a sign-in or sign-out in another tab,
+  // or a referral being kept. Reads the browser itself: during hydration
+  // `offersHidden` is still false.
   useEffect(() => {
     document.documentElement.toggleAttribute("data-signed-in", readSignedIn());
-  }, [signedIn]);
+    document.documentElement.toggleAttribute("data-no-offers", readNoOffersOrRef());
+  }, [offersHidden]);
 
   useEffect(() => {
-    if (!live || readSignedIn()) return;
+    if (!live || readOffersHidden()) return;
     if (readFlag("session", popupSeenKey(code))) return;
     const timer = window.setTimeout(() => {
       setPopupOpen(true);

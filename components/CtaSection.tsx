@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import TrackedLink from "@/components/TrackedLink";
-import { useSignedIn } from "@/components/useSignedIn";
+import { useOffersHidden, useSignedIn } from "@/components/useSignedIn";
 import { DASHBOARD_URL } from "@/lib/app-url";
 import { type ExclusiveCoupon } from "@/lib/exclusive-offer";
 import { mainCta } from "@/lib/promo";
@@ -30,8 +30,11 @@ export default function CtaSection({
   onPricingPage?: boolean;
 }) {
   const signedIn = useSignedIn();
+  // Signed in, told to show no offers, or arrived with a referral link: no free event.
+  const offersHidden = useOffersHidden();
   const [now] = useState(() => Date.now());
-  const main = mainCta(exclusive, now, { onPricingPage });
+  // The exclusive offer is claimed only by a browser that may see it.
+  const main = mainCta(offersHidden ? null : exclusive, now, { onPricingPage });
   return (
     <section className={styles.cta5}>
       <div className={styles.band}>
@@ -49,7 +52,7 @@ export default function CtaSection({
         <p>
           {signedIn
             ? "Every feature included."
-            : offer
+            : offer && !offersHidden
               ? `Buy your first event and get ${offer.bonus_events} more free. Every feature included.`
               : "Every feature included from your first event."}
         </p>
