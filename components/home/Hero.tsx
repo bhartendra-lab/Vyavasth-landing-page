@@ -1,11 +1,13 @@
 "use client";
 
-import { Fragment, useEffect, useRef, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { type FirstPurchaseOffer } from "@/lib/plans";
 import { trackEvent } from "@/lib/analytics";
-import { DASHBOARD_URL, LOGIN_URL } from "@/lib/app-url";
+import { DASHBOARD_URL } from "@/lib/app-url";
+import { type ExclusiveCoupon } from "@/lib/exclusive-offer";
+import { mainCta } from "@/lib/promo";
 import { useOffersHidden, useSignedIn } from "@/components/useSignedIn";
 import { HERO_GUEST, HERO_TILES } from "@/lib/landing-content";
 import { startHero } from "./hero-engine";
@@ -45,7 +47,7 @@ function QrFinder({ x, y }: { x: number; y: number }) {
 const pct = (v: number) => `${+v.toFixed(3)}%`;
 const cx = (...c: string[]) => c.join(" ");
 
-export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
+export default function Hero({ offer, exclusive = null }: { offer: FirstPurchaseOffer | null; exclusive?: ExclusiveCoupon | null }) {
   const heroRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const glRef = useRef<HTMLCanvasElement>(null);
@@ -79,15 +81,17 @@ export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
     );
   }, []);
 
-  // The main button goes straight to the web app: login, or the dashboard for a
-  // signed-in Studio, who is shown no offer. A browser the dashboard told to show
-  // none (an existing customer, a referred studio) or that came with a referral
-  // link gets the same plain button and no free event.
+  // The main button: the dashboard for a signed-in Studio, who is shown no
+  // offer. Otherwise it claims the exclusive offer while one is live (in its own
+  // words, from the database), and is "See pricing" while none is (lib/promo.ts).
+  // A browser the dashboard told to show none (an existing customer, a referred
+  // studio) or that came with a referral link never gets the free event: it is
+  // sent to pricing like everyone else while no offer is live.
   const signedIn = useSignedIn();
   const offersHidden = useOffersHidden();
-  // The free-event line shows only while the plans API says the offer is live,
-  // so ending the offer in the database updates this button too.
-  const cta = signedIn ? "Go to Dashboard" : offer && !offersHidden ? "Claim your free event now!" : "Get started";
+  const [now] = useState(() => Date.now());
+  const main = mainCta(offersHidden ? null : exclusive, now);
+  const cta = signedIn ? "Go to Dashboard" : main.label;
   const trust = (offer && !offersHidden) || signedIn
     ? "Every feature included."
     : "Every feature included from your first event.";
@@ -320,8 +324,8 @@ export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
           <div className={styles["cta-row"]}>
             <Link
               className={styles.cta}
-              href={signedIn ? DASHBOARD_URL : LOGIN_URL}
-              onClick={() => trackEvent(signedIn ? "dashboard_click" : "cta_click", { location: "hero" })}
+              href={signedIn ? DASHBOARD_URL : main.href}
+              onClick={() => trackEvent(signedIn ? "dashboard_click" : "cta_click", { location: "hero", cta: main.kind })}
             >
               <span>{cta}</span>
               <span className={styles.arr}>

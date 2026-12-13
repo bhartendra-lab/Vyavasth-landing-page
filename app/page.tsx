@@ -8,7 +8,7 @@ import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import Link from "next/link";
-import { getPlans } from "@/lib/vyavasth-api";
+import { getExclusiveCoupon, getPlans } from "@/lib/vyavasth-api";
 import { homeFigures } from "@/lib/pricing-display";
 
 // The home hero is deep brown at the top, so the browser chrome matches it.
@@ -18,7 +18,9 @@ export default async function Home() {
   // Every figure on the home page (the first-purchase offer, per-event price,
   // the lowest storage plan) is derived from the plans API. If the fetch fails,
   // the price card renders without figures; nothing is hard-coded.
-  const plansResult = await getPlans();
+  // The exclusive offer decides the main button (lib/promo.ts). The same
+  // request the layout makes for the banner, so it is fetched once.
+  const [plansResult, exclusive] = await Promise.all([getPlans(), getExclusiveCoupon()]);
   const figures = homeFigures(plansResult.ok ? plansResult.data.plans : []);
 
   // No free tier any more, so the structured data states the real entry price
@@ -57,7 +59,7 @@ export default async function Home() {
       />
       <Nav />
       <main style={{ background: "var(--page)" }}>
-        <Hero offer={figures.firstPurchaseOffer} />
+        <Hero offer={figures.firstPurchaseOffer} exclusive={exclusive} />
         <Workflow />
         <Features />
         <Proof figures={figures} />
@@ -86,7 +88,7 @@ export default async function Home() {
             All comparisons
           </Link>
         </p>
-        <CtaSection offer={figures.firstPurchaseOffer} />
+        <CtaSection offer={figures.firstPurchaseOffer} exclusive={exclusive} />
       </main>
       <Footer />
       <WhatsAppFab />
