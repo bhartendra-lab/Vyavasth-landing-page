@@ -7,8 +7,8 @@ import { type FirstPurchaseOffer } from "@/lib/plans";
 import { trackEvent } from "@/lib/analytics";
 import { DASHBOARD_URL } from "@/lib/app-url";
 import { type ExclusiveCoupon } from "@/lib/exclusive-offer";
-import { mainCta } from "@/lib/promo";
-import { useOffersHidden, useSignedIn } from "@/components/useSignedIn";
+import { liveBulkOffer, mainCta, type PublicCoupon } from "@/lib/promo";
+import { useOfferCodes, useOffersHidden, useSignedIn } from "@/components/useSignedIn";
 import { HERO_GUEST, HERO_TILES } from "@/lib/landing-content";
 import { startHero } from "./hero-engine";
 import styles from "./Hero.module.css";
@@ -47,7 +47,16 @@ function QrFinder({ x, y }: { x: number; y: number }) {
 const pct = (v: number) => `${+v.toFixed(3)}%`;
 const cx = (...c: string[]) => c.join(" ");
 
-export default function Hero({ offer, exclusive = null }: { offer: FirstPurchaseOffer | null; exclusive?: ExclusiveCoupon | null }) {
+export default function Hero({
+  offer,
+  exclusive = null,
+  publicCoupons = [],
+}: {
+  offer: FirstPurchaseOffer | null;
+  exclusive?: ExclusiveCoupon | null;
+  /** GET /billing/coupons/public: a showcased bulk offer turns the button into "Bulk Event Sale is Live". */
+  publicCoupons?: PublicCoupon[];
+}) {
   const heroRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const glRef = useRef<HTMLCanvasElement>(null);
@@ -90,7 +99,11 @@ export default function Hero({ offer, exclusive = null }: { offer: FirstPurchase
   const signedIn = useSignedIn();
   const offersHidden = useOffersHidden();
   const [now] = useState(() => Date.now());
-  const main = mainCta(offersHidden ? null : exclusive, now);
+  // While a bulk event offer is showcased (TIER), the button announces the
+  // sale and goes to sign in; switching its showcase off brings "See pricing" back.
+  const offerCodes = useOfferCodes();
+  const bulkSale = liveBulkOffer(publicCoupons, now, offerCodes) != null;
+  const main = mainCta(offersHidden ? null : exclusive, now, { bulkSale });
   const cta = signedIn ? "Go to Dashboard" : main.label;
   const trust = (offer && !offersHidden) || signedIn
     ? "Every feature included."

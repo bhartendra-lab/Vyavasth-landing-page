@@ -47,6 +47,36 @@ export function hasNoOffersFlag(cookies: string, appHostname: string): boolean {
   return cookies.split("; ").includes(`${noOffersFlagName(appHostname)}=1`);
 }
 
+/* ── Which offers: set by the web dashboard ─────────────────────────────────
+ * The codes of the offers the signed-in studio may be shown (its
+ * company.offer_codes), shared on vyavasth.in by the dashboard's
+ * lib/signed-in-flag.ts, URI-encoded and comma separated. Kept after sign-out.
+ * Same names in both repos. */
+
+/** Dev has its own name, as the other flags do. */
+export function offerCodesFlagName(appHostname: string): string {
+  return appHostname === "dev.deliver.vyavasth.in" ? "vy_offer_codes_dev" : "vy_offer_codes";
+}
+
+/** The codes the cookie holds (possibly none), or null when this browser has no such cookie. */
+export function readOfferCodesFlag(cookies: string, appHostname: string): string[] | null {
+  const prefix = `${offerCodesFlagName(appHostname)}=`;
+  const entry = cookies.split("; ").find((part) => part.startsWith(prefix));
+  if (entry == null) return null;
+  const value = entry.slice(prefix.length);
+  if (!value) return [];
+  return value
+    .split(",")
+    .map((part) => {
+      try {
+        return decodeURIComponent(part).trim().toUpperCase();
+      } catch {
+        return "";
+      }
+    })
+    .filter(Boolean);
+}
+
 /**
  * Run inline before the page paints: marks <html> so CSS (globals.css) keeps
  * the server-rendered offer strip from flashing up while the page loads.

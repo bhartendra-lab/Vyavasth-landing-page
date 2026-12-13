@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULT_CLAIM_LABEL, eventOfferTag, mainCta } from "./promo.ts";
+import { BULK_SALE_LABEL, DEFAULT_CLAIM_LABEL, eventOfferTag, liveBulkOffer, mainCta } from "./promo.ts";
 import { LOGIN_URL } from "./app-url.ts";
 
 const NOW = Date.UTC(2026, 11, 14);
@@ -29,4 +29,23 @@ test("eventOfferTag: a tiered offer's first step, else the headline, else nothin
   assert.equal(eventOfferTag([{ ...tier, valid_until: NOW - 1 }], NOW), null);
   assert.equal(eventOfferTag([], NOW), null);
   assert.equal(eventOfferTag(null, NOW), null);
+});
+
+test("mainCta: the home page announces a bulk sale and sends to sign in; the free event and the pricing page come first", () => {
+  assert.deepEqual(mainCta(null, NOW, { bulkSale: true }), { label: BULK_SALE_LABEL, href: LOGIN_URL, kind: "bulk" });
+  assert.equal(BULK_SALE_LABEL, "Bulk Event Sale is Live");
+  assert.equal(mainCta(firstOnUs, NOW, { bulkSale: true }).kind, "claim", "a live exclusive offer wins");
+  assert.equal(mainCta(null, NOW, { bulkSale: true, onPricingPage: true }).kind, "start");
+  assert.equal(mainCta(null, NOW, { bulkSale: false }).kind, "pricing", "TIER switched off: See pricing again");
+});
+
+test("liveBulkOffer: a showcased tiered event offer, live, and allowed for this browser", () => {
+  assert.equal(liveBulkOffer([tier], NOW)?.code, "TIER");
+  assert.equal(liveBulkOffer([tier], NOW, ["TIER"])?.code, "TIER", "a pay per event studio");
+  assert.equal(liveBulkOffer([tier], NOW, []), null, "a storage studio, or one that redeemed it");
+  assert.equal(liveBulkOffer([{ ...tier, valid_until: NOW - 1 }], NOW), null);
+  assert.equal(liveBulkOffer([{ ...tier, exclusive: true }], NOW), null);
+  assert.equal(liveBulkOffer([{ code: "S5", audience: "storage", reward_type: "percent_off", percent_off: 5 }], NOW), null);
+  assert.equal(liveBulkOffer([{ ...tier, bonus_tiers: [] }], NOW), null);
+  assert.equal(liveBulkOffer(null, NOW), null);
 });

@@ -19,7 +19,10 @@ export type PublicCoupon = {
   exclusive?: boolean;
 };
 
-export type MainCta = { label: string; href: string; kind: "claim" | "pricing" | "start" };
+export type MainCta = { label: string; href: string; kind: "claim" | "bulk" | "pricing" | "start" };
+
+/** The home page button while a bulk event offer (TIER) is showcased. */
+export const BULK_SALE_LABEL = "Bulk Event Sale is Live";
 
 /** What the button says while the exclusive offer carries no words of its own. */
 export const DEFAULT_CLAIM_LABEL = "Claim your free event now!";
@@ -30,12 +33,42 @@ export const DEFAULT_CLAIM_LABEL = "Claim your free event now!";
  * offer's own words. Otherwise it sends the visitor to the pricing page, or,
  * on the pricing page itself, to sign up.
  */
-export function mainCta(exclusive: ExclusiveCoupon | null | undefined, now: number, { onPricingPage = false } = {}): MainCta {
+export function mainCta(
+  exclusive: ExclusiveCoupon | null | undefined,
+  now: number,
+  { onPricingPage = false, bulkSale = false }: { onPricingPage?: boolean; bulkSale?: boolean } = {},
+): MainCta {
   if (isShowableOffer(exclusive, now)) {
     return { label: exclusive.cta_label?.trim() || DEFAULT_CLAIM_LABEL, href: LOGIN_URL, kind: "claim" };
   }
   if (onPricingPage) return { label: "Get started", href: LOGIN_URL, kind: "start" };
+  // A bulk event offer is showcased (liveBulkOffer): the home page announces the sale and sends to sign in.
+  if (bulkSale) return { label: BULK_SALE_LABEL, href: LOGIN_URL, kind: "bulk" };
   return { label: "See pricing", href: "/pricing", kind: "pricing" };
+}
+
+/**
+ * The showcased bulk event offer (free events by quantity, TIER today) that is
+ * live now and that this browser may be shown, or null. `offerCodes` is the
+ * dashboard's per studio list (the vy_offer_codes cookie, set by the web
+ * dashboard on vyavasth.in): when the browser has one, only a code in it counts,
+ * so a storage plan studio, or one that already redeemed the offer, is not told
+ * the sale is on. Null means the browser has no such cookie (a new visitor).
+ */
+export function liveBulkOffer(
+  coupons: readonly PublicCoupon[] | null | undefined,
+  now: number,
+  offerCodes: readonly string[] | null = null,
+): PublicCoupon | null {
+  const allowed = offerCodes == null ? null : new Set(offerCodes.map((c) => c.toUpperCase()));
+  for (const coupon of coupons ?? []) {
+    if (coupon.exclusive || coupon.audience !== "event" || coupon.reward_type !== "bonus_events") continue;
+    if (coupon.valid_until != null && coupon.valid_until < now) continue;
+    if (!(coupon.bonus_tiers ?? []).some((t) => t.min_quantity > 0 && t.bonus_events > 0)) continue;
+    if (allowed && !allowed.has(coupon.code.toUpperCase())) continue;
+    return coupon;
+  }
+  return null;
 }
 
 /**
