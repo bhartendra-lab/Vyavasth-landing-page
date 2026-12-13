@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { APP_HOSTNAME, hasNoOffersFlag, hasSignedInFlag } from "@/lib/signed-in-flag";
+import { APP_HOSTNAME, hasNoOffersFlag, hasSignedInFlag, readOfferCodesFlag } from "@/lib/signed-in-flag";
 import { keptRef, offersHidden, refFromSearch } from "@/lib/referral-visit";
 
 // Cookies have no change event, so look again when the visitor comes back to
@@ -52,4 +52,16 @@ export const readOffersHidden = () => offersHidden({ signedIn: readSignedIn(), n
  */
 export function useOffersHidden(): boolean {
   return useSyncExternalStore(subscribe, readOffersHidden, () => false);
+}
+
+/** The dashboard's offer codes for this browser, joined ("TIER"), "" for none, or null with no cookie. A string, so the snapshot is stable. */
+const readOfferCodesKey = (): string | null => readOfferCodesFlag(document.cookie, APP_HOSTNAME)?.join(",") ?? null;
+
+/**
+ * The offers the dashboard says this browser's studio may be shown, or null
+ * when it has not said (a new visitor). The server never knows: null there.
+ */
+export function useOfferCodes(): string[] | null {
+  const key = useSyncExternalStore(subscribe, readOfferCodesKey, () => null);
+  return key == null ? null : key ? key.split(",") : [];
 }

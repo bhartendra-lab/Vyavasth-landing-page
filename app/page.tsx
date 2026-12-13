@@ -8,7 +8,7 @@ import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import Link from "next/link";
-import { getExclusiveCoupon, getPlans } from "@/lib/vyavasth-api";
+import { getExclusiveCoupon, getPlans, getPublicCoupons } from "@/lib/vyavasth-api";
 import { homeFigures } from "@/lib/pricing-display";
 
 // The home hero is deep brown at the top, so the browser chrome matches it.
@@ -20,7 +20,9 @@ export default async function Home() {
   // the price card renders without figures; nothing is hard-coded.
   // The exclusive offer decides the main button (lib/promo.ts). The same
   // request the layout makes for the banner, so it is fetched once.
-  const [plansResult, exclusive] = await Promise.all([getPlans(), getExclusiveCoupon()]);
+  // The showcased coupons decide whether the button announces the bulk sale.
+  const [plansResult, exclusive, couponsResult] = await Promise.all([getPlans(), getExclusiveCoupon(), getPublicCoupons()]);
+  const publicCoupons = couponsResult.ok ? (couponsResult.data.coupons ?? []) : [];
   const figures = homeFigures(plansResult.ok ? plansResult.data.plans : []);
 
   // No free tier any more, so the structured data states the real entry price
@@ -59,7 +61,7 @@ export default async function Home() {
       />
       <Nav />
       <main style={{ background: "var(--page)" }}>
-        <Hero offer={figures.firstPurchaseOffer} exclusive={exclusive} />
+        <Hero offer={figures.firstPurchaseOffer} exclusive={exclusive} publicCoupons={publicCoupons} />
         <Workflow />
         <Features />
         <Proof figures={figures} />
@@ -88,7 +90,7 @@ export default async function Home() {
             All comparisons
           </Link>
         </p>
-        <CtaSection offer={figures.firstPurchaseOffer} exclusive={exclusive} />
+        <CtaSection offer={figures.firstPurchaseOffer} exclusive={exclusive} publicCoupons={publicCoupons} />
       </main>
       <Footer />
       <WhatsAppFab />

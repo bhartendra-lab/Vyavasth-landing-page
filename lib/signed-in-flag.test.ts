@@ -73,3 +73,12 @@ test("the bootstrap leaves a plain visit alone and survives blocked storage", ()
   assert.deepEqual(bootstrap({ storageThrows: true }), []);
   assert.deepEqual(bootstrap({ cookie: "vy_signed_in=1", storageThrows: true }), ["data-signed-in"]);
 });
+
+test("the offer codes cookie reads as the dashboard writes it", async () => {
+  const { offerCodesFlagName, readOfferCodesFlag } = await import("./signed-in-flag.ts");
+  assert.equal(offerCodesFlagName("deliver.vyavasth.in"), "vy_offer_codes");
+  assert.equal(offerCodesFlagName("dev.deliver.vyavasth.in"), "vy_offer_codes_dev");
+  assert.deepEqual(readOfferCodesFlag("a=1; vy_offer_codes=TIER,%2B1", "deliver.vyavasth.in"), ["TIER", "+1"]);
+  assert.deepEqual(readOfferCodesFlag("vy_offer_codes=", "deliver.vyavasth.in"), []);
+  assert.equal(readOfferCodesFlag("vy_no_offers=1", "deliver.vyavasth.in"), null);
+});
