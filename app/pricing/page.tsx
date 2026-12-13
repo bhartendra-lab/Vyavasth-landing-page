@@ -12,7 +12,7 @@ import {
   buildPricingFaqGroups,
   flattenPricingFaqs,
 } from "@/components/pricing/pricing-faqs";
-import { getPlans } from "@/lib/vyavasth-api";
+import { getExclusiveCoupon, getPlans, getPublicCoupons } from "@/lib/vyavasth-api";
 import {
   chargedEventPrice,
   gstFeesPhrase,
@@ -70,7 +70,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PricingPage() {
-  const plansResult = await getPlans();
+  const [plansResult, couponsResult, exclusive] = await Promise.all([getPlans(), getPublicCoupons(), getExclusiveCoupon()]);
+  // The showcased event offer, as the pay per event card's label (lib/promo.ts).
+  const eventOffers = couponsResult.ok ? (couponsResult.data.coupons ?? []) : [];
   const plans = plansResult.ok ? plansResult.data.plans : [];
 
   // The first-purchase offer, the photo-limit terms, the lowest storage plan
@@ -199,7 +201,7 @@ export default async function PricingPage() {
               : "Pay per event or pick a plan."}
           </h1>
           {lede && <p className={styles.lede}>{lede}</p>}
-          {plansResult.ok ? <PricingClient plans={plans} /> : <PricingErrorFallback />}
+          {plansResult.ok ? <PricingClient plans={plans} eventOffers={eventOffers} /> : <PricingErrorFallback />}
         </section>
         <p style={{ textAlign: "center", margin: "28px 24px 0", fontSize: 15 }}>
           <Link href="/pricing/pay-per-event" style={{ color: "#C25A3A", textDecoration: "underline" }}>
@@ -263,7 +265,7 @@ export default async function PricingPage() {
         )}
         <IncludedBox />
         <PricingFaq groups={faqGroups} />
-        <CtaSection offer={offer} />
+        <CtaSection offer={offer} exclusive={exclusive} onPricingPage />
       </main>
       <Footer />
     </>

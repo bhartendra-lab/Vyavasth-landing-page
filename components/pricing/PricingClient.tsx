@@ -33,6 +33,7 @@ import { trackEvent } from "@/lib/analytics";
 import { LOGIN_URL, buildCheckoutHref } from "@/lib/app-url";
 import { whatsappUrl } from "@/lib/site-legal";
 import PricingErrorFallback from "./PricingErrorFallback";
+import { eventOfferTag, type PublicCoupon } from "@/lib/promo";
 import styles from "./pricing.module.css";
 
 type Interval = "monthly" | "yearly";
@@ -87,13 +88,16 @@ function Swap({ value, inherit }: { value: string; inherit?: boolean }) {
   );
 }
 
-export default function PricingClient({ plans }: { plans: Plan[] }) {
+export default function PricingClient({ plans, eventOffers = [] }: { plans: Plan[]; eventOffers?: PublicCoupon[] }) {
   const eventPlan = useMemo(() => eventPlanOf(plans), [plans]);
   const tiers = useMemo(() => buildStorageTiers(plans), [plans]);
   const lowest = useMemo(() => lowestYearlyTier(plans), [plans]);
   // The first-purchase offer (null whenever the API says it is not live) and
   // the terms behind "T&C apply": the same lines the app's terms dialog shows.
   const offer = useMemo(() => firstPurchaseOfferOf(eventPlan), [eventPlan]);
+  // The showcased event offer's label ("Buy 5 get 2 free"), from the database.
+  const [now] = useState(() => Date.now());
+  const offerTag = useMemo(() => eventOfferTag(eventOffers, now), [eventOffers, now]);
   const terms = useMemo(() => payPerEventTerms(eventPlan), [eventPlan]);
   const unit = eventPlan?.event_unit_price ?? 0;
   // The GST switch (gst_inclusive on each plan, from the database). A price
@@ -177,7 +181,7 @@ export default function PricingClient({ plans }: { plans: Plan[] }) {
         {/* ── Pay per event ── */}
         {eventPlan && (
           <article className={cx(styles.p, styles.ev)} id="events">
-            <span className={styles.tag}>{offer ? offerLine(offer) : "Pay per event"}</span>
+            <span className={styles.tag}>{offer ? offerLine(offer) : (offerTag ?? "Pay per event")}</span>
             <h2>One wedding at a time</h2>
             <p className={styles.who}>For a handful of events a season</p>
             <div className={styles.amt} aria-live="polite">

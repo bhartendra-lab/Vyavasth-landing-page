@@ -1,6 +1,7 @@
 import type { Plan } from "./plans";
 import type { Feature } from "./features";
 import type { ExclusiveCoupon } from "./exclusive-offer";
+import type { PublicCoupon } from "./promo";
 
 const DEFAULT_BASE_URL = "https://api.vyavasth.in";
 
@@ -44,7 +45,7 @@ async function postOnboarding(path: string, payload: JsonRecord) {
 
 /* ── Pricing (public, no auth) ─────────────────────────────────── */
 
-export type PublicCoupon = { code: string; percent_off: number; valid_until: number };
+export type { PublicCoupon };
 
 type ApiResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -66,7 +67,7 @@ export async function getPlans(): Promise<ApiResult<{ currency: string; plans: P
   }
 }
 
-/** GET /billing/coupons/public, universal coupons only. Empty array is normal. */
+/** GET /billing/coupons/public: the showcased coupons, the exclusive one first. Empty array is normal. Revalidated every 5 minutes. */
 export async function getPublicCoupons(): Promise<ApiResult<{ coupons: PublicCoupon[] }>> {
   try {
     const res = await fetch(`${getBaseUrl()}/billing/coupons/public`, {

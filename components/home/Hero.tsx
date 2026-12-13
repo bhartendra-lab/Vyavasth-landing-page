@@ -1,11 +1,13 @@
 "use client";
 
-import { Fragment, useEffect, useRef, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { type FirstPurchaseOffer } from "@/lib/plans";
 import { trackEvent } from "@/lib/analytics";
-import { DASHBOARD_URL, LOGIN_URL } from "@/lib/app-url";
+import { DASHBOARD_URL } from "@/lib/app-url";
+import { type ExclusiveCoupon } from "@/lib/exclusive-offer";
+import { mainCta } from "@/lib/promo";
 import { useSignedIn } from "@/components/useSignedIn";
 import { HERO_GUEST, HERO_TILES } from "@/lib/landing-content";
 import { startHero } from "./hero-engine";
@@ -45,7 +47,7 @@ function QrFinder({ x, y }: { x: number; y: number }) {
 const pct = (v: number) => `${+v.toFixed(3)}%`;
 const cx = (...c: string[]) => c.join(" ");
 
-export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
+export default function Hero({ offer, exclusive = null }: { offer: FirstPurchaseOffer | null; exclusive?: ExclusiveCoupon | null }) {
   const heroRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const glRef = useRef<HTMLCanvasElement>(null);
@@ -79,10 +81,13 @@ export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
     );
   }, []);
 
-  // The main button goes straight to the web app: login, or the dashboard for a
-  // signed-in Studio, who is shown no offer.
+  // The main button: the dashboard for a signed-in Studio, who is shown no
+  // offer. Otherwise it claims the exclusive offer while one is live (in its own
+  // words, from the database), and is "See pricing" while none is (lib/promo.ts).
   const signedIn = useSignedIn();
-  const cta = signedIn ? "Go to Dashboard" : "Claim your free event now!";
+  const [now] = useState(() => Date.now());
+  const main = mainCta(exclusive, now);
+  const cta = signedIn ? "Go to Dashboard" : main.label;
   const trust = offer || signedIn
     ? "Every feature included."
     : "Every feature included from your first event.";
@@ -315,8 +320,8 @@ export default function Hero({ offer }: { offer: FirstPurchaseOffer | null }) {
           <div className={styles["cta-row"]}>
             <Link
               className={styles.cta}
-              href={signedIn ? DASHBOARD_URL : LOGIN_URL}
-              onClick={() => trackEvent(signedIn ? "dashboard_click" : "cta_click", { location: "hero" })}
+              href={signedIn ? DASHBOARD_URL : main.href}
+              onClick={() => trackEvent(signedIn ? "dashboard_click" : "cta_click", { location: "hero", cta: main.kind })}
             >
               <span>{cta}</span>
               <span className={styles.arr}>

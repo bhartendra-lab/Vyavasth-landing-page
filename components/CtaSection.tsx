@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import TrackedLink from "@/components/TrackedLink";
 import { useSignedIn } from "@/components/useSignedIn";
-import { DASHBOARD_URL, LOGIN_URL } from "@/lib/app-url";
+import { DASHBOARD_URL } from "@/lib/app-url";
+import { type ExclusiveCoupon } from "@/lib/exclusive-offer";
+import { mainCta } from "@/lib/promo";
 import { type FirstPurchaseOffer } from "@/lib/plans";
 import { whatsappUrl } from "@/lib/site-legal";
 import styles from "./CtaSection.module.css";
@@ -12,10 +15,23 @@ import styles from "./CtaSection.module.css";
  * The closing band, shared by the home and pricing pages. `offer` is the
  * first-purchase offer from the plans API (see lib/pricing-display.ts), null
  * whenever it is not live, in which case nothing here mentions anything free.
- * A signed-in Studio gets the way to the dashboard instead.
+ * The button follows the exclusive offer (lib/promo.ts mainCta). A signed-in
+ * Studio gets the way to the dashboard instead.
  */
-export default function CtaSection({ offer }: { offer: FirstPurchaseOffer | null }) {
+export default function CtaSection({
+  offer,
+  exclusive = null,
+  onPricingPage = false,
+}: {
+  offer: FirstPurchaseOffer | null;
+  /** The live exclusive offer, or null: the button claims it while it is live (lib/promo.ts). */
+  exclusive?: ExclusiveCoupon | null;
+  /** On the pricing page the no-offer button is "Get started", not "See pricing". */
+  onPricingPage?: boolean;
+}) {
   const signedIn = useSignedIn();
+  const [now] = useState(() => Date.now());
+  const main = mainCta(exclusive, now, { onPricingPage });
   return (
     <section className={styles.cta5}>
       <div className={styles.band}>
@@ -39,11 +55,11 @@ export default function CtaSection({ offer }: { offer: FirstPurchaseOffer | null
         </p>
         <TrackedLink
           className={styles.btn}
-          href={signedIn ? DASHBOARD_URL : LOGIN_URL}
+          href={signedIn ? DASHBOARD_URL : main.href}
           event={signedIn ? "dashboard_click" : "cta_click"}
-          eventParams={{ location: "bottom_cta" }}
+          eventParams={{ location: "bottom_cta", cta: main.kind }}
         >
-          {signedIn ? "Go to Dashboard" : "Claim your free event now!"}
+          {signedIn ? "Go to Dashboard" : main.label}
           <span>
             <svg
               viewBox="0 0 18 18"
