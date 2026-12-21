@@ -39,7 +39,7 @@ Neither lasts by itself. What works best is a link on **a domain your studio own
 1. **Your reusable studio QR.** Many studios have one QR standee that points to whichever wedding is live. In an album, it would open somebody else's wedding next season.
 2. **A gallery link with an end date nobody mentioned.** Check how long the gallery stays live before the album goes to print.
 
-On Vyavasth, a pay per event gallery is live for 3 months, and you or your client can extend it by 3, 6 or 12 months. On a storage plan it stays for as long as you keep the plan and the event. Albums are often printed months after the wedding, so check the date first, and make sure the couple has downloaded their photos. No online gallery should be the only copy.
+On Vyavasth, a pay per event gallery is live for 3 months, and you or your client can extend it by 3, 6 or 12 months at a time. Once it closes, the link stops working and the photos are permanently deleted about a day later. On a storage plan it stays for as long as you keep the plan and the event. Albums are often printed months after the wedding, so check the date first, and make sure the couple has downloaded their photos. No online gallery should be the only copy.
 
 ## How to add a QR code to a wedding album
 
