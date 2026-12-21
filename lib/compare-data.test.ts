@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { BLOG_POSTS } from "./blog/posts.generated.ts";
 import { COMPETITORS, HUB_ONLY, withGst, type CompetitorPlan } from "./compare-data.ts";
 
 const plan = (overrides: Partial<CompetitorPlan>): CompetitorPlan => ({
@@ -35,4 +36,18 @@ test("withGst adds 18% only to prices listed before GST", () => {
 test("copy has no em dashes", () => {
   assert.ok(!JSON.stringify(COMPETITORS).includes("—"), "em dash in COMPETITORS");
   assert.ok(!JSON.stringify(HUB_ONLY).includes("—"), "em dash in HUB_ONLY");
+});
+
+test("every compare title leads with \"<name> alternative\" and is at most 65 characters", () => {
+  for (const c of COMPETITORS) {
+    assert.ok(c.title.length <= 65, `${c.slug}: title is ${c.title.length} characters`);
+    assert.ok(c.title.startsWith(`${c.name} alternative`), `${c.slug}: ${c.title}`);
+  }
+});
+
+test("price post links point at real blog posts", () => {
+  const slugs = new Set(BLOG_POSTS.map((p) => p.slug));
+  for (const c of COMPETITORS) {
+    if (c.pricePost) assert.ok(slugs.has(c.pricePost), `${c.slug} links to unknown post ${c.pricePost}`);
+  }
 });

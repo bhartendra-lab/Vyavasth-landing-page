@@ -90,3 +90,30 @@
   padding: 0.1em 0.35em;
   font-size: 0.9em;
 }
+
+.prose :global(.video) {
+  margin: 1.6em 0;
+}
+
+.prose :global(.video-frame) {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #f0e3dc;
+}
+
+.prose :global(.video-frame) iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.prose :global(.video) figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #7a6f63;
+}

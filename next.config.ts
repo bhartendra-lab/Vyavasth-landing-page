@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
       { source: "/blog", headers },
       { source: "/blog/:path*", headers },
       { source: "/sitemap.xml", headers },
+      // Keep dev.vyavasth.in out of Google. Matched on the request host, so the
+      // same build is safe on production. The leading ^ is needed because the
+      // Cloudflare adapter does not anchor this pattern (Next does).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "^dev\\..*" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
   images: {

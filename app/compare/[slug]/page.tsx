@@ -6,9 +6,8 @@ import Footer from "@/components/Footer";
 import { whatsappUrl } from "@/lib/site-legal";
 import { formatInr } from "@/lib/plans";
 import {
-  CHECKED_ON,
-  CHECKED_ON_LABEL,
   COMPETITORS,
+  checkedOf,
   competitorBySlug,
   withGst,
   type CompetitorPlan,
@@ -74,6 +73,7 @@ export default async function ComparePage({
   if (!c) notFound();
 
   const v = await loadVyavasth();
+  const checked = checkedOf(c);
   const url = `${SITE}/compare/${c.slug}`;
 
   const jsonLd = [
@@ -101,7 +101,7 @@ export default async function ComparePage({
       name: c.title,
       url,
       description: c.metaDescription,
-      dateModified: CHECKED_ON,
+      dateModified: checked.on,
       isPartOf: { "@id": `${SITE}/#website` },
       about: { "@id": `${SITE}/#software` },
     },
@@ -122,7 +122,7 @@ export default async function ComparePage({
               <Link href="/compare">Compare</Link>
             </p>
             <h1 className={f.h1}>{c.h1}</h1>
-            <p className={styles.muted}>Prices and features checked on {CHECKED_ON_LABEL}.</p>
+            <p className={styles.muted}>Prices and features checked on {checked.label}.</p>
             <p className={styles.verdict}>{c.verdict}</p>
             <div className={f.actions}>
               <a
@@ -229,6 +229,11 @@ export default async function ComparePage({
             ))}
             .
           </p>
+          {c.pricePost && (
+            <p className={styles.note}>
+              <Link href={`/blog/${c.pricePost}`}>Every {c.name} plan explained</Link>
+            </p>
+          )}
         </section>
 
         <section className={`${f.wrap} ${f.section}`}>
@@ -301,7 +306,7 @@ export default async function ComparePage({
         <section className={`${f.wrap}`} style={{ paddingBottom: "clamp(48px, 6vw, 84px)" }}>
           <p className={styles.fine} style={{ marginTop: 0 }}>
             {c.name} is a trademark of its owner. Details about {c.name} come from its public website on{" "}
-            {CHECKED_ON_LABEL}. If something has changed, tell us on{" "}
+            {checked.label}. If something has changed, tell us on{" "}
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" style={{ color: "var(--terra)", textDecoration: "underline" }}>
               WhatsApp
             </a>{" "}

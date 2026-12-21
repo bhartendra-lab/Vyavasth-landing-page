@@ -16,6 +16,9 @@
 export const CHECKED_ON = "2026-10-28";
 export const CHECKED_ON_LABEL = "28 October 2026";
 
+/** Tools re-checked after CHECKED_ON carry their own date in `checked`. */
+const RECHECKED = { on: "2026-12-21", label: "21 December 2026" };
+
 export type CompetitorPlan = {
   name: string;
   /** What the plan holds, in the competitor's own unit (photos or GB). */
@@ -44,6 +47,10 @@ export type Competitor = {
   slug: string;
   name: string;
   site: string;
+  /** Set when this tool was re-read after CHECKED_ON. Use checkedOf() to read it. */
+  checked?: { on: string; label: string };
+  /** Slug of the blog post that explains every plan, when there is one. */
+  pricePost?: string;
   sources: { label: string; url: string }[];
   hub: HubSummary;
   title: string;
@@ -93,6 +100,8 @@ export const COMPETITORS: Competitor[] = [
     slug: "vyavasth-vs-kwikpic",
     name: "Kwikpic",
     site: "kwikpic.in",
+    checked: RECHECKED,
+    pricePost: "kwikpic-price-plans-india",
     sources: [{ label: "Kwikpic pricing", url: "https://www.kwikpic.in/landing/pricing" }],
     hub: {
       pricedBy: "Number of photos, yearly or quarterly",
@@ -102,7 +111,7 @@ export const COMPETITORS: Competitor[] = [
     },
     title: vsTitle("Kwikpic"),
     metaDescription:
-      "Vyavasth vs Kwikpic for Indian wedding studios: yearly prices with GST, photo limits, album selection, watermarks and face search.",
+      "Kwikpic plans start at ₹3,490 a year plus GST for 20,000 photos. Compare every plan with GST, album selection and pay per event at ₹399.",
     h1: "Kwikpic alternative: Vyavasth vs Kwikpic",
     verdict:
       "Kwikpic sells photos the way telecom companies sell data: a pack of 20,000, a reuse allowance of twice that, and a bigger pack when it runs out. Client favourites start on Standard, the watermark costs ₹1,000 extra there, and instant upload from the camera waits until Premium at ₹28,990 + GST. Vyavasth sells GB you can empty and refill as often as you like, with album selection, watermarks and live upload on every plan from the first rupee.",
@@ -121,7 +130,7 @@ export const COMPETITORS: Competitor[] = [
     pricingNote:
       "Kwikpic lists prices per year plus GST; the GST column adds 18%. Kwikpic counts photos and Vyavasth counts GB, so plan sizes are not a like-for-like match. Kwikpic also has a free plan for up to 1,000 photos.",
     rows: [
-      { label: "How you pay", vyavasth: V.model, competitor: "Yearly plans by number of photos, plus GST. Quarterly billing on some plans." },
+      { label: "How you pay", vyavasth: V.model, competitor: "Yearly plans by number of photos, plus GST. Quarterly billing on two plans, with 90 days validity." },
       { label: "Face search for guests", vyavasth: V.faceSearch, competitor: "Yes, on all plans, with unlimited events and guests." },
       { label: "Album selection", vyavasth: V.selection, competitor: "\"View client favourites\" from the Standard plan up." },
       { label: "Originals for the editor", vyavasth: V.originals, competitor: "Not listed on the pricing page." },
@@ -151,11 +160,78 @@ export const COMPETITORS: Competitor[] = [
     ],
   },
 
+  // ───────────────────────────── Photon by Weddifly ─────────────────────────────
+  {
+    slug: "vyavasth-vs-photon-weddifly",
+    name: "Photon by Weddifly",
+    site: "photonweddifly.com",
+    checked: RECHECKED,
+    pricePost: "photon-weddifly-price",
+    sources: [
+      { label: "Photon plans", url: "https://photonweddifly.com/plans" },
+      { label: "Photon home page", url: "https://photonweddifly.com/" },
+      { label: "Photon terms", url: "https://photonweddifly.com/terms-and-conditions" },
+    ],
+    hub: {
+      pricedBy: "Separate plans for photo selection, digital albums and face recognition, or one All Access plan",
+      entry: "₹249 a month (photo selection only). All Access ₹1,999 a year on your own Google Drive. Free plan for 1 customer and 199 photos.",
+      albumSelection: "Photo selection, sold as its own plan or in All Access",
+      gst: "Not stated on the plans page",
+    },
+    title: "Photon by Weddifly alternative: Vyavasth vs Photon, GST prices",
+    metaDescription:
+      "Photon by Weddifly plans start at ₹249 a month for photo selection, GST not stated. Compare every plan, face search and pay per event at ₹399.",
+    h1: "Vyavasth vs Photon by Weddifly",
+    verdict:
+      "Photon sells photo selection, digital albums and AI face recognition as three separate products. A studio that wants selection and face search for a year buys two plans, ₹6,398 as listed, or All Access at ₹1,999 with every photo on the studio's own Google Drive, no FTP camera transfer and processing the page itself calls slower. Vyavasth is one product for the whole wedding: face search, live delivery and album selection with a collection for each album, on Vyavasth's own cloud, on every plan.",
+    pricingModel:
+      "Photon sells each product by the month, quarter, half-year or year, and one yearly plan that covers all of them. Vyavasth sells storage plans with GST included, or single events.",
+    plans: [
+      { name: "Free", limit: "Photo selection only, 1 customer, 199 photos", listedPerYear: 0, gstIncluded: null },
+      { name: "Photo selection, Gold", limit: "Photo selection only, unlimited customers and uploads, no AI face recognition", listedPerYear: 1399, gstIncluded: null, note: "Every project valid 6 months" },
+      { name: "AI face recognition, Ai-Gold", limit: "Unlimited projects, uploads, searches and guests", listedPerYear: 4999, gstIncluded: null, note: "Every project valid 6 months" },
+      { name: "Digital album, Premium", limit: "Online flipbook albums, one studio profile", listedPerYear: 899, gstIncluded: null, note: "Listed as \"onwards\"" },
+      { name: "All Access", limit: "Photo selection, digital album and AI face recognition; uploads limited by your own Google Drive space", listedPerYear: 1999, gstIncluded: null, note: "No FTP, no video, one studio profile" },
+    ],
+    pricingNote:
+      "The table shows the yearly plans. Shorter plans: photo selection at ₹249 a month, ₹599 a quarter or ₹899 a half-year; AI face recognition at ₹699 for 1 month or ₹2,999 for 6 months; digital album from ₹199 for 1 month. Platinum Lab Access starts at ₹1,998 for 12 months. The plans page does not state GST, and the terms say prices are subject to applicable taxes, so no GST is added here.",
+    rows: [
+      { label: "How you pay", vyavasth: V.model, competitor: "A plan for each product, from 1 month to 1 year, or All Access at ₹1,999 a year." },
+      { label: "Face search for guests", vyavasth: V.faceSearch, competitor: "On the AI face recognition plans and All Access. The photo selection plans do not support it." },
+      { label: "Album selection", vyavasth: V.selection, competitor: "Photo selection on its own plans and All Access." },
+      { label: "Originals for the editor", vyavasth: V.originals, competitor: "Download of selected photos on All Access, and one-click folder download on the photo selection plans. RAW files are supported." },
+      { label: "Upload during the event", vyavasth: V.liveUpload, competitor: "FTP camera transfer is not included in All Access, and it is not listed on the other plans." },
+      { label: "Where photos are stored", vyavasth: "Vyavasth's own cloud storage, sized by your plan.", competitor: "All Access: only your own Google Drive. Other plans: Photon's cloud storage." },
+      { label: "How long an event stays live", vyavasth: "Pay per event: 3 months, and you or your client can extend it by 3, 6 or 12 months. Storage plans: for as long as you keep the plan and the event.", competitor: "Every project is valid 6 months on the photo selection and AI face recognition plans." },
+      { label: "Google reviews from the gallery", vyavasth: V.reviews, competitor: "Not listed on the plans page." },
+    ],
+    vyavasthIsBetterAt: [
+      "One product: face search, live delivery and album selection together on every plan, with nothing to buy separately.",
+      "Album selection built for Indian weddings: collections for each album, and likes filtered by bride's side, groom's side, person or total likes.",
+      "Live delivery from the camera over FTP, on every plan.",
+      "Photos on Vyavasth's own cloud, so a full wedding does not fill your Google Drive.",
+      "Pay per event, and storage plan prices that include GST.",
+      "A Google review prompt in every gallery.",
+    ],
+    chooseVyavasthIf: [
+      "You want guests to find their photos and the couple to finish the album in the same gallery.",
+      "You want photos reaching guests while the wedding is still going on.",
+      "You would rather not run client galleries from your own Google Drive.",
+    ],
+    faqs: [
+      { q: "What is the Photon Weddifly price?", a: "Photon lists photo selection from ₹249 a month to ₹1,399 a year, AI face recognition from ₹699 for 1 month to ₹4,999 for 12 months, and All Access at ₹1,999 a year. Its plans page does not state GST. Vyavasth starts at ₹399 + GST per event, with every feature included." },
+      { q: "Does Photon Weddifly have face recognition?", a: "Yes, on its AI face recognition plans and on All Access. Its photo selection plans do not support it. Vyavasth has face search on every plan, including a single event." },
+      { q: "Where does Photon store photos?", a: "On All Access, photos are stored only on the studio's own Google Drive. The plans page says other plans use Photon's cloud storage. Vyavasth stores and serves photos from its own cloud on every plan." },
+    ],
+  },
+
   // ───────────────────────────── FotoOwl ─────────────────────────────
   {
     slug: "vyavasth-vs-fotoowl",
     name: "FotoOwl",
     site: "fotoowl.ai",
+    checked: RECHECKED,
+    pricePost: "fotoowl-price-india",
     sources: [{ label: "FotoOwl pricing", url: "https://fotoowl.ai/pricing" }],
     hub: {
       pricedBy: "Storage, billed yearly, half-yearly or monthly",
@@ -165,7 +241,7 @@ export const COMPETITORS: Competitor[] = [
     },
     title: vsTitle("FotoOwl"),
     metaDescription:
-      "Vyavasth vs FotoOwl for Indian wedding studios: yearly prices, storage, album selection, camera upload and extras like photo selling and reels.",
+      "FotoOwl plans start at ₹494 a month billed yearly for 50 GB, GST not stated. Compare every plan, album selection and pay per event at ₹399.",
     h1: "FotoOwl alternative: Vyavasth vs FotoOwl",
     verdict:
       "FotoOwl sells storage, with photo selling and auto-generated reels as add-ons: tools built for a different job than getting a wedding album finished. Read the small print on the Biker plan: the headline 700 GB is 500 GB for live galleries and 200 GB of \"passive\" storage, and the pricing page never says whether GST goes on top. Vyavasth's storage prices include GST, it sells single events, and its album selection is built for Indian families: a collection for each album with the album size you set, bride and groom side filters, and Locate Originals for the editor.",
@@ -223,7 +299,7 @@ export const COMPETITORS: Competitor[] = [
     },
     title: vsTitle("Samaro"),
     metaDescription:
-      "Vyavasth vs Samaro for Indian wedding studios: yearly prices with GST, storage, album selection, AI culling and editing, camera to cloud.",
+      "Samaro plans start at ₹8,000 a year plus taxes for 50 GB. Compare every plan with GST, album selection and pay per event at ₹399.",
     h1: "Samaro alternative: Vyavasth vs Samaro",
     verdict:
       "Samaro wants to run your whole studio: AI culling, AI editing, album design, invites and a WhatsApp bot. If what you need is guests getting their photos and the couple finishing the album, it is a cockpit for a trip to the market. Its pricing page shows a struck-out price, a sale price and a discount code, all plus taxes, so the number you see is rarely the invoice you get. Vyavasth does delivery and album selection completely, costs less per GB once GST is counted, and the price on our page is the price you pay.",
@@ -285,7 +361,7 @@ export const COMPETITORS: Competitor[] = [
     },
     title: vsTitle("PicPapaya"),
     metaDescription:
-      "Vyavasth vs PicPapaya for Indian wedding studios: yearly prices, storage, face search, album selection and branding, and where each one is better.",
+      "PicPapaya plans start at ₹5,090 a year for 50 GB, GST not stated. Compare every plan, album selection and pay per event at ₹399.",
     h1: "PicPapaya alternative: Vyavasth vs PicPapaya",
     verdict:
       "PicPapaya is a face search gallery, and that is where it stops. Then the wedding ends and the real work starts. Its India page lists no album selection, so the months of \"which 300 photos go in the album?\" are still yours to run on WhatsApp. Vyavasth covers what happens after the wedding too: collections for each album, side filters, Locate Originals and a Google review prompt.",
@@ -342,7 +418,7 @@ export const COMPETITORS: Competitor[] = [
     },
     title: vsTitle("FaceSnap"),
     metaDescription:
-      "Vyavasth vs FaceSnap for Indian wedding studios: yearly prices with GST, image limits, album selection, watermarks and face search.",
+      "FaceSnap photographer plans start at ₹2,990 a year plus GST for 25,000 images. Compare every plan, album selection and pay per event at ₹399.",
     h1: "FaceSnap alternative: Vyavasth vs FaceSnap",
     verdict:
       "FaceSnap's ₹2,990 Standard plan comes with 25,000 active images and no watermark, so your best shots of the season travel the internet without your name on them. Album selection is not on its pricing page. Vyavasth puts your watermark and album selection on every plan, including a single event.",
@@ -397,7 +473,7 @@ export const COMPETITORS: Competitor[] = [
     },
     title: vsTitle("Pixieset"),
     metaDescription:
-      "Vyavasth vs Pixieset for Indian wedding studios: prices in rupees vs US dollars, face search, QR sharing, album selection and print store.",
+      "Pixieset plans start at US$8 a month billed yearly for 10 GB. Compare every plan with rupee prices, face search and pay per event at ₹399.",
     h1: "Pixieset alternative: Vyavasth vs Pixieset",
     verdict:
       "Pixieset was made in Vancouver for portrait sessions and print sales. It shows its prices in US dollars when you open it from India, and its gallery and pricing pages say nothing about face search or QR codes. That is fine for a family of four. At a 600-guest sangeet it means 600 people scrolling through 8,000 photos looking for themselves. Vyavasth is built for that night: one QR, one selfie, rupee pricing with GST included, and album selection both families can work in.",
@@ -451,7 +527,7 @@ export const COMPETITORS: Competitor[] = [
     },
     title: vsTitle("Pic-Time"),
     metaDescription:
-      "Vyavasth vs Pic-Time for Indian wedding studios: prices in rupees vs US dollars, selfie search, print store, album selection and where each one is better.",
+      "Pic-Time plans start at US$7 a month billed yearly for 20 GB. Compare every plan with rupee prices, face search and pay per event at ₹399.",
     h1: "Pic-Time alternative: Vyavasth vs Pic-Time",
     verdict:
       "Pic-Time is built to sell prints and products: 30+ labs, an album builder, marketing automations. Face search sits only on the top Advanced plan at US$42 a month, billed in dollars. Vyavasth has face search on every plan, including pay per event, priced in rupees, and is built around Indian weddings: live delivery to hundreds of guests and album selection by both families.",
@@ -493,49 +569,52 @@ export const COMPETITORS: Competitor[] = [
     slug: "vyavasth-vs-camtom",
     name: "Camtom",
     site: "camtom.in",
+    checked: RECHECKED,
+    pricePost: "camtom-price-plans",
     sources: [{ label: "Camtom home page and pricing", url: "https://www.camtom.in/" }],
     hub: {
-      pricedBy: "Two yearly plans",
-      entry: "₹1,299 a year (no face recognition), or ₹1,999 a year with AI face recognition",
-      albumSelection: "Unlimited photo selection, multi-user selection, original and RAW photos of the selection in one click",
-      gst: "Not stated",
+      pricedBy: "One monthly and two yearly plans",
+      entry: "₹299 a month or ₹999 a year + GST (no face recognition). Free plan for 5 events.",
+      albumSelection: "Photo selection on every plan; 5 events on the free plan",
+      gst: "Extra",
     },
     title: vsTitle("Camtom"),
     metaDescription:
-      "Vyavasth vs Camtom for Indian studios: yearly price, photo selection, face recognition, CRM and billing tools and gallery experience.",
+      "Camtom plans start at ₹299 a month or ₹999 a year, plus GST. Compare every plan with GST, face search and pay per event at ₹399.",
     h1: "Camtom alternative: Vyavasth vs Camtom",
     verdict:
-      "Camtom calls itself \"order management software\": quotations, billing, order booking and expenses. What it does not sell is a premium wedding gallery: its home page says photos are kept with Google Cloud and Google Drive without saying how they are served when 500 guests open the link at once. Vyavasth is the gallery your guests see and remember your studio by: live delivery, face search on every plan, collections for each album and a Google review prompt.",
+      "Camtom puts order management around a studio's work: quotations, orders, billing and expenses. Photos stay in your own Google Drive, and space beyond the free Drive limit is paid to Google separately. Vyavasth is the gallery your guests see and remember your studio by: live delivery, face search on every plan, collections for each album and a Google review prompt, all on Vyavasth's own cloud.",
     pricingModel:
-      "Camtom sells two yearly plans; its page does not mention GST. Vyavasth sells storage plans with GST included, or single events.",
+      "Camtom sells one monthly and two yearly plans, priced before 18% GST. Vyavasth sells storage plans with GST included, or single events.",
     plans: [
-      { name: "Elite Photographer", limit: "Unlimited photo selection, no AI face recognition", listedPerYear: 1299, gstIncluded: null },
-      { name: "Professional + AI", limit: "Unlimited photo selection, AI face recognition, e-album flipbook", listedPerYear: 1999, gstIncluded: null },
+      { name: "Free", limit: "Photo selection for 5 events, basic CRM", listedPerYear: 0, gstIncluded: false },
+      { name: "Photo Selection", limit: "Photo selection and basic CRM, no face recognition", listedPerYear: 999, gstIncluded: false },
+      { name: "Selection + Face AI", limit: "Photo selection, face recognition and basic CRM", listedPerYear: 1999, gstIncluded: false, note: "Offer price; regular price ₹2,499" },
     ],
     pricingNote:
-      "Camtom's page lists these two yearly prices and does not say whether GST is included. Photos have one year validity on both plans. The page does not list a storage limit; it says data is protected with Google Cloud and Google Drive.",
+      "Camtom lists prices before 18% GST; the GST column adds it. There is also a monthly plan, Selection Month, at ₹299 a month (₹353 with GST). Paid plans include 2 devices, and extra devices are ₹199 + GST each. Photos are kept in your own Google Drive.",
     rows: [
-      { label: "How you pay", vyavasth: V.model, competitor: "Yearly, ₹1,299 or ₹1,999. GST not stated." },
-      { label: "Face search for guests", vyavasth: V.faceSearch, competitor: "AI face recognition on the ₹1,999 plan only." },
-      { label: "Album selection", vyavasth: V.selection, competitor: "Unlimited photo selection, multi-user selection and a selection timer." },
-      { label: "Originals for the editor", vyavasth: V.originals, competitor: "Original and RAW photos of the selection in one click." },
-      { label: "Upload during the event", vyavasth: V.liveUpload, competitor: "Not listed on the home page." },
-      { label: "Google reviews from the gallery", vyavasth: V.reviews, competitor: "Not listed on the home page." },
-      { label: "Where photos are stored", vyavasth: "Vyavasth's own cloud storage, sized by your plan.", competitor: "The page says Google Cloud and Google Drive; no storage limit is listed." },
+      { label: "How you pay", vyavasth: V.model, competitor: "₹299 a month, or ₹999 or ₹1,999 a year, plus GST. Free plan for 5 events." },
+      { label: "Face search for guests", vyavasth: V.faceSearch, competitor: "On the ₹1,999 plan only." },
+      { label: "Album selection", vyavasth: V.selection, competitor: "Photo selection on every plan, for 5 events on the free plan." },
+      { label: "Where photos are stored", vyavasth: "Vyavasth's own cloud storage, sized by your plan.", competitor: "Your own Google Drive. Google charges separately for space beyond its free limit." },
+      { label: "Quotations and billing", vyavasth: "Built for a different job: delivery, face search and album selection.", competitor: "Quotations, orders, calendar, GST bills, receipts and expenses are listed. Every plan is marked \"Basic CRM\"." },
+      { label: "Support", vyavasth: V.support, competitor: "24x7 WhatsApp support on paid plans except Photo Selection." },
     ],
     vyavasthIsBetterAt: [
       "A premium, branded gallery guests see on their phones, with face search on every plan.",
-      "Live delivery while the wedding is still going on.",
+      "Photos on Vyavasth's own cloud, with no separate Google storage to arrange.",
       "Collections for each album and bride and groom side filters.",
       "A Google review prompt in every gallery.",
     ],
     chooseVyavasthIf: [
       "The guest gallery is part of how you win the next booking.",
-      "You want photos reaching guests during the wedding, not after.",
+      "You want to pay per event, with every feature included.",
     ],
     faqs: [
       { q: "What is the difference between Camtom and Vyavasth?", a: "Camtom is built around order management: quotations, billing, order booking and payments. Vyavasth is the wedding gallery itself: face search on every plan, live delivery, collections for each album and a Google review prompt, from ₹399 + GST per event." },
-      { q: "Does Camtom store photos on Google Drive?", a: "Camtom's home page says data is protected with Google Cloud and Google Drive, and it does not list a storage limit. Ask Camtom how photos are served to guests at large events. Vyavasth stores and serves photos from its own cloud storage." },
+      { q: "What is the Camtom price with GST?", a: "Camtom lists ₹299 a month, ₹999 a year and ₹1,999 a year before GST. With 18% GST these are ₹353, ₹1,179 and ₹2,359." },
+      { q: "Does Camtom store photos on Google Drive?", a: "Yes. Camtom's website says photos stay in your own Google Drive, and Google charges separately for space beyond its free limit. Vyavasth stores and serves photos from its own cloud storage." },
     ],
   },
 ];
@@ -567,6 +646,11 @@ export const HUB_ONLY: HubOnlyTool[] = [
     note: "Offers live camera-to-cloud upload and branded iOS and Android apps.",
   },
 ];
+
+/** When this tool's facts were last read from its own site. */
+export function checkedOf(c: Competitor): { on: string; label: string } {
+  return c.checked ?? { on: CHECKED_ON, label: CHECKED_ON_LABEL };
+}
 
 export function competitorBySlug(slug: string): Competitor | undefined {
   return COMPETITORS.find((c) => c.slug === slug);

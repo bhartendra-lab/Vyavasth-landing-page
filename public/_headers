@@ -1,0 +1,4 @@
+# Static files are served by Cloudflare before next.config.ts headers apply.
+# Keep the dev site's files out of Google; vyavasth.in is not matched.
+https://dev.vyavasth.in/*
+  X-Robots-Tag: noindex, nofollow

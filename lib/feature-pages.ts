@@ -30,6 +30,8 @@ export type FeaturePage = {
   benefits?: { title: string; text: string }[];
   /** Short looping product recording (muted, no sound needed). */
   video?: FeatureVideo;
+  /** Demo video on YouTube, shown as an embed after the steps. */
+  youtube?: { id: string; title: string; uploadDate: string; caption: string; alt?: { id: string; label: string } };
   /** Honest fit. Both lists 2 to 4 short items. */
   fit?: { forYou: string[]; notForYou: string[] };
   /** ISO date the page content was last reviewed, e.g. "2026-10-28". */
@@ -84,6 +86,13 @@ export const FEATURE_PAGES: FeaturePage[] = [
     ],
     summary:
       "Vyavasth's Smart Selects turns album selection into likes inside the wedding gallery. The couple and their family like photos on their phones, the studio filters those likes by the bride's side, the groom's side, a single guest or the most liked, then shortlists the final set and pulls the original files in one go. No pen drives going back and forth, no Excel sheets of file numbers, no chasing the couple for three months.",
+    youtube: {
+      id: "_CI7dCjtYBQ",
+      title: "Album selection on Vyavasth",
+      uploadDate: "2026-12-07",
+      caption: "How couples and families select album photos in the Vyavasth gallery, and how the studio shortlists them.",
+      alt: { id: "r2I-WlzH6LY", label: "Watch in Hindi" },
+    },
     stepsHeading: "How album selection works on Vyavasth",
     steps: [
       {
@@ -403,6 +412,12 @@ export const FEATURE_PAGES: FeaturePage[] = [
     h1: "Deliver photos while the wedding is still going on",
     summary:
       "With Vyavasth, photos reach the family's gallery during the event instead of weeks later on a pen drive. Studios upload from the camera, from a laptop, or from the Vyavasth Android app, and the gallery updates as each batch lands. Guests find their photos with a selfie, and the couple starts liking photos for the album the same night.",
+    youtube: {
+      id: "eWUci5v03eY",
+      title: "How to deliver your events on Vyavasth",
+      uploadDate: "2026-12-10",
+      caption: "Uploading an event and sharing the gallery with guests, step by step.",
+    },
     stepsHeading: "How live delivery works",
     steps: [
       {

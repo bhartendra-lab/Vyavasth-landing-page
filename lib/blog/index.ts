@@ -2,6 +2,7 @@
 // posts.generated.ts by scripts/build-blog.mjs; a post is visible once its
 // date (in India) has arrived, so routes must be rendered per request.
 import { BLOG_POSTS } from "./posts.generated.ts";
+import type { YoutubeVideo } from "../youtube.ts";
 
 export type BlogCategory =
   | "delivery"
@@ -27,6 +28,8 @@ export type BlogPost = {
   image: string;
   html: string;
   faqs: { q: string; a: string }[];
+  /** YouTube videos embedded in the post. */
+  videos?: YoutubeVideo[];
   readingMinutes: number;
   wordCount: number;
   /** h2 headings, for anchor links. */

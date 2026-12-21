@@ -4,7 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { PAGE_META } from "@/lib/page-meta";
 import { whatsappUrl } from "@/lib/site-legal";
-import { CHECKED_ON, CHECKED_ON_LABEL, COMPETITORS, HUB_ONLY } from "@/lib/compare-data";
+import { CHECKED_ON_LABEL, COMPETITORS, HUB_ONLY, checkedOf } from "@/lib/compare-data";
 import f from "../features/feature.module.css";
 import styles from "./compare.module.css";
 import { Ext, SeePrices, firstSentence, loadVyavasth } from "./shared";
@@ -32,6 +32,14 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-image.png"] },
 };
+
+// The newest check wins for dateModified; the copy names the re-checked tools.
+const LATEST_CHECK = COMPETITORS.map((c) => checkedOf(c).on).sort().at(-1);
+const RECHECKED = COMPETITORS.filter((c) => c.checked);
+const recheckedText =
+  RECHECKED.length > 0
+    ? ` (${RECHECKED.map((c) => `${c.name} on ${checkedOf(c).label}`).join(", ")})`
+    : "";
 
 export default async function CompareHubPage() {
   const v = await loadVyavasth();
@@ -61,7 +69,7 @@ export default async function CompareHubPage() {
       name: TITLE,
       url: `${SITE}/compare`,
       description: DESCRIPTION,
-      dateModified: CHECKED_ON,
+      dateModified: LATEST_CHECK,
       isPartOf: { "@id": `${SITE}/#website` },
       about: { "@id": `${SITE}/#software` },
     },
@@ -87,7 +95,7 @@ export default async function CompareHubPage() {
             <p className={f.lede}>
               How the photo delivery tools Indian studios ask about are priced, what the cheapest paid plan costs,
               whether GST is extra, and whether album selection is included. Every price is from the tool&apos;s own
-              website on {CHECKED_ON_LABEL}. We make Vyavasth, and we only state what each tool lists itself.
+              website on {CHECKED_ON_LABEL}{recheckedText}. We make Vyavasth, and we only state what each tool lists itself.
             </p>
           </div>
         </section>
@@ -166,7 +174,7 @@ export default async function CompareHubPage() {
             ))}
           </ul>
           <p className={styles.fine} style={{ marginTop: 20 }}>
-            Checked on {CHECKED_ON_LABEL}. If something has changed, tell us on{" "}
+            Checked on {CHECKED_ON_LABEL}{recheckedText}. If something has changed, tell us on{" "}
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" style={{ color: "var(--terra)", textDecoration: "underline" }}>
               WhatsApp
             </a>{" "}

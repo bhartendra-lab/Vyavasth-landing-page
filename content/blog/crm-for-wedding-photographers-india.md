@@ -3,6 +3,7 @@ title: "CRM software for Indian wedding photographers: 3 tools compared (2026)"
 seoTitle: "Best CRM for wedding photographers in India (2026)"
 description: Studio Mithra, WedTrack and Camtom compared for Indian wedding studios: enquiries, quotations, payments, crew and billing, with prices as listed on each site.
 date: 2026-11-04
+updated: 2026-12-21
 author: abhishek
 category: studio-business
 ---
@@ -11,13 +12,13 @@ Most Indian wedding studios run their business on three things: a WhatsApp chat 
 
 A CRM (customer relationship management) tool puts enquiries, quotations, bookings, crew and payments in one place. This post compares three that are built for Indian studios.
 
-**Disclosure:** we make Vyavasth, which delivers photos and runs album selection. We do not make a CRM, and none of these companies paid to be included. Prices are as listed on each company's site on 4 November 2026. Check the current page before you buy.
+**Disclosure:** we make Vyavasth, which delivers photos and runs album selection. We do not make a CRM, and none of these companies paid to be included. Prices are as listed on each company's site on 4 November 2026, except Camtom's, which we read again on 21 December 2026. Check the current page before you buy.
 
 ## The short answer
 
 - **Studio Mithra** if you want a full CRM with proposals, payment milestones and a crew calendar, billed monthly.
 - **WedTrack** if multi-day weddings with many events and crews are your main headache, and you want to try it free on 5 weddings.
-- **Camtom** if you want quotations, billing and order booking at the lowest yearly price.
+- **Camtom** if you mainly want quotations, billing and order booking, on a monthly or yearly plan.
 
 ## What a wedding studio CRM should do
 
@@ -35,9 +36,9 @@ Before comparing tools, here is what matters for an Indian wedding studio specif
 |---|---|---|---|
 | Studio Mithra | Indian wedding studios | ₹999, ₹1,999 or ₹3,999 a month | 14 days, no card |
 | WedTrack | Multi-day Indian weddings | Not published on its solutions page | Free with 5 weddings, no card |
-| Camtom | Photographers' orders and billing | ₹1,299 a year | Not stated |
+| Camtom | Photographers' orders and billing | ₹299 a month, or ₹999 or ₹1,999 a year, plus GST | Free plan for 5 events |
 
-None of the three pricing pages says whether GST is added to the subscription.
+Camtom says its prices are before 18% GST. The Studio Mithra and WedTrack pages do not say whether GST is added.
 
 ## 1. Studio Mithra
 
@@ -57,11 +58,11 @@ None of the three pricing pages says whether GST is added to the subscription.
 
 ## 3. Camtom
 
-**Best for:** small studios that want quotations, billing and order booking at the lowest yearly cost.
+**Best for:** small studios that mainly want quotations, billing and order booking in one place.
 
 - **What it does (CRM side):** quotations, billing and payment receipts, order booking with an order calendar, client and team management, payment records, expenses, and order PDFs. It has desktop, Android and iOS apps.
-- **Price as listed:** ₹1,299 a year for its Elite Photographer plan.
-- **Watch out for:** Camtom is order management software first. Judge it on the back office, which is what it is built around.
+- **Price as listed:** a free plan for 5 events, then ₹299 a month, ₹999 a year or ₹1,999 a year, plus GST (₹353, ₹1,179 and ₹2,359 with GST). See [every Camtom plan explained](/blog/camtom-price-plans).
+- **Watch out for:** every plan is marked "Basic CRM", and the page does not say which order management tools that covers or which need an add-on. Ask before you pay.
 
 ## Or keep Excel and WhatsApp?
 
@@ -79,7 +80,7 @@ A CRM tracks that the wedding happened, the balance is due and the album is pend
 
 ### What is the best CRM for wedding photographers in India?
 
-It depends on your size. Studio Mithra suits studios that want proposals, payment milestones and a crew calendar on a monthly plan. WedTrack suits studios with large multi-day weddings. Camtom suits small studios that mainly need quotations and billing at a low yearly price.
+It depends on your size. Studio Mithra suits studios that want proposals, payment milestones and a crew calendar on a monthly plan. WedTrack suits studios with large multi-day weddings. Camtom suits small studios that mainly need quotations and billing.
 
 ### Do I need a CRM as a small wedding studio?
 
@@ -91,4 +92,4 @@ Usually not. CRMs track bookings, payments and work status. Delivering photos to
 
 ### Can I issue GST invoices from a photography CRM?
 
-Some can. Studio Mithra lists GST-ready invoices from its Pro plan, and Camtom lists billing. Check that the invoice format meets your accountant's needs before you switch.
+Some can. Studio Mithra lists GST-ready invoices from its Pro plan, and Camtom lists GST invoices as PDFs, without saying which plans include them. Check that the invoice format meets your accountant's needs before you switch.

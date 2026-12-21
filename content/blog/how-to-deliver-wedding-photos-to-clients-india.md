@@ -70,6 +70,8 @@ The cost is a yearly plan or a per-event fee. For a studio doing even 10 wedding
 
 This keeps what families like about the pen drive, and removes the months of back-and-forth around it.
 
+{{youtube eWUci5v03eY | How to deliver your events on Vyavasth | 2026-12-10 | Uploading an event and sharing it with guests, step by step.}}
+
 ## Frequently asked questions
 
 ### Is it still okay to deliver wedding photos on a pen drive?

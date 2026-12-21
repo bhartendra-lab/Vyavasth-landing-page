@@ -13,6 +13,7 @@ import {
   relatedPosts,
   todayInIndia,
 } from "@/lib/blog";
+import { videoObject } from "@/lib/youtube";
 import styles from "../blog.module.css";
 
 // Rendered per request so a post appears on its own date without a redeploy.
@@ -115,6 +116,8 @@ export default async function BlogPostPage({
       })),
     });
   }
+
+  jsonLd.push(...(post.videos ?? []).map(videoObject));
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: "var(--color-bg)" }}>

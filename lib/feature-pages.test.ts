@@ -71,3 +71,13 @@ test("compare slugs point at real comparison pages", () => {
     for (const s of p.compare ?? []) assert.ok(known.has(s), `${p.slug} links to unknown comparison ${s}`);
   }
 });
+
+test("youtube embeds have a real video id and an ISO upload date", () => {
+  const id = /^[A-Za-z0-9_-]{11}$/;
+  for (const p of FEATURE_PAGES) {
+    if (!p.youtube) continue;
+    assert.match(p.youtube.uploadDate, /^\d{4}-\d{2}-\d{2}$/, `${p.slug}: youtube uploadDate`);
+    assert.match(p.youtube.id, id, `${p.slug}: youtube id`);
+    if (p.youtube.alt) assert.match(p.youtube.alt.id, id, `${p.slug}: youtube alt id`);
+  }
+});

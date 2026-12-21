@@ -95,6 +95,8 @@ Many families do both: everyone likes, and the selection team turns likes into c
 
 ## How studios can use this
 
+{{youtube _CI7dCjtYBQ | Album selection on Vyavasth | 2026-12-07 | See the whole selection flow in under four minutes.}}
+
 Studios that hand this method to couples at booking get final lists in weeks, not months, and get paid when the album is delivered instead of chasing selections. Put the product list from Step 1 in your contract, with the selection deadline. See the [wedding photography contract checklist](/blog/wedding-photography-contract-india).
 
 On Vyavasth, every step of this method is built into the wedding gallery:

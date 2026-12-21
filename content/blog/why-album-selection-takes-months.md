@@ -63,6 +63,8 @@ Every list typed by hand creates mistakes, and every mistake means a wrong photo
 | Week 3 | Studio filters likes, shortlists, sends the final list for one yes |
 | Week 4 | Design and print |
 
+{{youtube _CI7dCjtYBQ | Album selection on Vyavasth | 2026-12-07 | See the whole selection flow in under four minutes.}}
+
 ## Frequently asked questions
 
 ### How long should album selection take?

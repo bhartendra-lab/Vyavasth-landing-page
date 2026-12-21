@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { FEATURE_PAGES } from "@/lib/feature-pages";
 import { publishedPosts, todayInIndia } from "@/lib/blog";
-import { CHECKED_ON, COMPETITORS } from "@/lib/compare-data";
+import { COMPETITORS, checkedOf } from "@/lib/compare-data";
 
 // Rendered per request so posts appear in the sitemap on their publish date.
 export const dynamic = "force-dynamic";
@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Authors with at least one published post (posts are newest first).
   const authorIds = [...new Set(posts.map((p) => p.author))];
   const blogUpdated = posts.length > 0 ? new Date(posts[0].date) : SITE_UPDATED;
+  const compareUpdated = new Date(COMPETITORS.map((c) => checkedOf(c).on).sort().at(-1)!);
   return [
     { url: `${BASE}/`, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 1.0 },
     { url: `${BASE}/pricing`, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.9 },
@@ -27,10 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    { url: `${BASE}/compare`, lastModified: new Date(CHECKED_ON), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/compare`, lastModified: compareUpdated, changeFrequency: "monthly", priority: 0.8 },
     ...COMPETITORS.map((c) => ({
       url: `${BASE}/compare/${c.slug}`,
-      lastModified: new Date(CHECKED_ON),
+      lastModified: new Date(checkedOf(c).on),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

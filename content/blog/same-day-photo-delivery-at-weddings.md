@@ -58,6 +58,8 @@ You do not need to upload everything live. A strong first batch after each funct
 - The couple can start liking photos for the album the same week. See [why album selection takes months](/blog/why-album-selection-takes-months).
 - Relatives at the wedding become your next enquiries.
 
+{{youtube eWUci5v03eY | How to deliver your events on Vyavasth | 2026-12-10 | Uploading an event and sharing it with guests, step by step.}}
+
 ## Frequently asked questions
 
 ### Is same-day delivery possible without camera Wi-Fi?

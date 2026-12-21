@@ -50,6 +50,8 @@ Keep the QR at least 8 to 10 cm wide on a standee so it scans from a step away, 
 - **No photos yet.** If guests scan before anything is uploaded, they leave and do not come back. Upload the first batch after the first function.
 - **A link that expires.** Make sure the gallery stays live for months, so relatives can return.
 
+{{youtube 7XEKSTewBLA | Creating an event on Vyavasth | 2026-12-01 | Creating an event, from names and dates to the gallery link and QR.}}
+
 ## Frequently asked questions
 
 ### Do guests need an app to scan a wedding photo QR code?

@@ -29,9 +29,9 @@ export const PAGE_META = {
       "What Vyavasth does for photography studios in India: album selection in hours, originals in one click, one-selfie face search and live delivery.",
   },
   compare: {
-    title: "Face search photo sharing apps in India: 2026 prices",
+    title: "Photo sharing app prices in India 2026: Kwikpic, FotoOwl and more",
     description:
-      "Kwikpic, FotoOwl, Samaro, PicPapaya, FaceSnap, Photomall, Kamero and Vyavasth compared for Indian studios: pricing, entry price, GST, album selection.",
+      "Kwikpic, FotoOwl, Samaro, PicPapaya and FaceSnap prices compared for Indian studios, with GST noted for every app and pay per event from ₹399.",
   },
   pricing: {
     title: "Vyavasth pricing: pay per event or an annual storage plan",

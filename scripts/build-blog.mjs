@@ -23,7 +23,10 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG_RE = /^[a-z0-9-]+$/;
 const FAQ_HEADING = "Frequently asked questions";
 const DEFAULT_IMAGE = "/og-image.png";
-const EM_DASH = "—";
+const EM_DASH = "\u2014";
+// {{youtube ID | Title | YYYY-MM-DD | Caption}} alone on a line
+const YOUTUBE_LINE_RE = /^\{\{youtube\b(.*)\}\}\s*$/;
+const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 
 // Authors: import lib/blog/authors.ts (Node strips TypeScript types on current
 // versions); on an older Node, read the ids and "bio: null" entries from the file.
@@ -81,6 +84,48 @@ const decodeEntities = (s) =>
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'");
+
+const escapeHtml = (s) =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+// Same markup as the embed in app/features/[slug]/page.tsx.
+const youtubeHtml = ({ id, title, caption }) =>
+  `<figure class="video"><div class="video-frame">` +
+  `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${escapeHtml(title)}" loading="lazy" ` +
+  `allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ` +
+  `referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>` +
+  `</div><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
+
+/** Swaps youtube shortcode lines for embeds and returns the videos found. */
+function embedVideos(file, body) {
+  const videos = [];
+  const out = body.split("\n").map((line) => {
+    const m = line.match(YOUTUBE_LINE_RE);
+    if (!m) return line;
+    const parts = m[1].split("|").map((s) => s.trim());
+    const [id, title, uploadDate, caption] = parts;
+    if (
+      parts.length !== 4 ||
+      !YOUTUBE_ID_RE.test(id) ||
+      !title ||
+      !DATE_RE.test(uploadDate) ||
+      !caption
+    ) {
+      fail(file, `bad youtube shortcode, expected {{youtube ID | Title | YYYY-MM-DD | Caption}}: ${line}`);
+      return line;
+    }
+    const video = { id, title, uploadDate, caption };
+    videos.push(video);
+    // Blank lines around it so markdown treats it as its own HTML block.
+    return `\n${youtubeHtml(video)}\n`;
+  });
+  return { body: out.join("\n"), videos };
+}
 
 const stripTags = (html) => html.replace(/<[^>]+>/g, "");
 
@@ -205,9 +250,10 @@ for (const file of files) {
       break;
     }
   }
+  const { body: withVideos, videos } = embedVideos(file, body);
   if (errors.length > before) continue;
 
-  const rendered = marked.parse(body, { gfm: true, async: false });
+  const rendered = marked.parse(withVideos, { gfm: true, async: false });
   const { html, headings } = postProcess(rendered);
   const faqs = extractFaqs(body);
   const words = stripTags(html).split(/\s+/).filter(Boolean).length;
@@ -231,6 +277,7 @@ for (const file of files) {
     image: existsSync(join(OG_DIR, `${slug}.png`)) ? `/blog/og/${slug}.png` : DEFAULT_IMAGE,
     html,
     faqs,
+    ...(videos.length > 0 ? { videos } : {}),
     readingMinutes: Math.max(1, Math.round(words / 200)),
     wordCount: words,
     headings,

@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import { whatsappUrl } from "@/lib/site-legal";
 import { featureBySlug, sectionId, type Figure } from "@/lib/feature-pages";
 import { competitorBySlug } from "@/lib/compare-data";
+import { videoObject } from "@/lib/youtube";
 import HeroVideo from "../HeroVideo";
 import styles from "../feature.module.css";
 
@@ -108,6 +109,7 @@ export default async function FeaturePage({
           },
         ]
       : []),
+    ...(p.youtube ? [videoObject(p.youtube)] : []),
   ];
 
   const related = p.related
@@ -209,6 +211,35 @@ export default async function FeaturePage({
             ))}
           </ol>
         </section>
+
+        {p.youtube && (
+          <section className={`${styles.wrap} ${styles.section}`}>
+            <h2 className={styles.h2}>Watch it in action</h2>
+            <figure className={styles.video}>
+              <div className={styles.videoFrame}>
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${p.youtube.id}?rel=0`}
+                  title={p.youtube.title}
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+              <figcaption className={styles.cap}>{p.youtube.caption}</figcaption>
+              {p.youtube.alt && (
+                <a
+                  className={styles.capLink}
+                  href={`https://www.youtube.com/watch?v=${p.youtube.alt.id}`}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {p.youtube.alt.label}
+                </a>
+              )}
+            </figure>
+          </section>
+        )}
 
         {p.benefits && p.benefits.length > 0 && (
           <div className={styles.band}>

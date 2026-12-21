@@ -1,13 +1,8 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
+import { robotsFor } from "@/lib/robots";
 
-export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/"],
-    },
-    sitemap: "https://vyavasth.in/sitemap.xml",
-    host: "https://vyavasth.in",
-  };
+// Reads the request host, so this renders per request.
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  return robotsFor((await headers()).get("host"));
 }
