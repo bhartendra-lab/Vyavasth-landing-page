@@ -52,6 +52,8 @@ The others are built around something else:
 - **For the studio:** filter likes by the bride's side, the groom's side, a person or total likes. [Locate Originals](/features/locate-original-raw-files) then finds the chosen photos and their RAW files on your laptop and copies them into one folder.
 - **Price as listed:** ₹399 + GST per event, up to 20,000 photo uploads. Storage plans start at ₹749 a month or ₹7,499 a year for 75 GB, GST included. See [pricing](/pricing).
 
+{{youtube _CI7dCjtYBQ | Album selection on Vyavasth | 2026-12-07 | See the whole selection flow in under four minutes.}}
+
 ## 2. FotoOwl
 
 **Built around:** storage plans, with photo selling and reels as add-ons. [Vyavasth vs FotoOwl](/compare/vyavasth-vs-fotoowl)

@@ -337,7 +337,7 @@ export default function Workflow() {
             </div>
             <div className={styles.rail}><span className={styles.dot} data-dot=""></span></div>
             <h3>Upload with ease while the event happens <span className={styles.ea}>Early access</span></h3>
-            <p>Connect your camera to any phone with a C-to-C cable. Our optimised uploader app finishes the upload in under a minute.</p>
+            <p>Connect your camera to an Android phone with a C-to-C cable. Our optimised uploader app finishes the upload in under a minute.</p>
           </div>
 
           <div className={styles.step} data-step="">

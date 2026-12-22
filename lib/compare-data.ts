@@ -88,7 +88,7 @@ const V = {
   reviews: "A Google review prompt inside every gallery.",
   liveUpload: "From the camera over FTP during the event, or from a laptop through the web uploader. Android USB upload app in early access.",
   storage: "Reusable: delete an old event and the space is free again.",
-  support: "WhatsApp and phone.",
+  support: "WhatsApp and phone. A person answers, 24x7.",
 };
 
 // Leads with "<name> alternative": that is how studios unhappy with a tool search.

@@ -47,6 +47,8 @@ Excel and WhatsApp cost nothing and everyone knows them, but they depend on some
 
 Some galleries go further and [find the original and RAW files](/features/locate-original-raw-files) for the shortlisted photos on your own drive.
 
+{{youtube _CI7dCjtYBQ | Album selection on Vyavasth | 2026-12-07 | How the couple and family like photos in the gallery, and how the studio shortlists them.}}
+
 ## Side by side
 
 | | Excel | WhatsApp screenshots | Contact sheets | Online gallery |
