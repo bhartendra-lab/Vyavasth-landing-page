@@ -6,20 +6,21 @@ export const BUSINESS_NAME = "Vyavasth";
 
 export const SUPPORT_EMAIL = "support@vyavasth.in";
 
-export const SUPPORT_PHONE_DISPLAY = "+91-8929163903";
+/** The number for phone calls (not WhatsApp). */
+export const SUPPORT_PHONE_DISPLAY = "+91 75810 72329";
 
 /** E.164-style for tel: links */
-export const SUPPORT_PHONE_TEL = "+918929163903";
+export const SUPPORT_PHONE_TEL = "+917581072329";
 
 /**
  * Digits-only (with country code) for wa.me links. This is the one WhatsApp
- * number for the whole site; it is deliberately not SUPPORT_PHONE_TEL (that
- * number is used for dev/OTP messaging and stays on the contact and legal pages).
+ * number for the whole site: every chat lands in the CRM, where the AI handles
+ * text conversations. It is deliberately not SUPPORT_PHONE_TEL, which is for calls.
  */
-export const WHATSAPP_NUMBER = "917581072329";
+export const WHATSAPP_NUMBER = "919203957989";
 
 /** How the WhatsApp number is shown to people. */
-export const WHATSAPP_DISPLAY = "+91 75810 72329";
+export const WHATSAPP_DISPLAY = "+91 92039 57989";
 
 /** wa.me link for the site's WhatsApp number, with an optional prefilled message. */
 export function whatsappUrl(text?: string): string {

@@ -9,7 +9,7 @@ import ReferralVisit from "@/components/ReferralVisit";
 import { getExclusiveCoupon } from "@/lib/vyavasth-api";
 import { CONSENT_BOOTSTRAP_SCRIPT, GTM_ID } from "@/lib/analytics";
 import { SIGNED_IN_BOOTSTRAP_SCRIPT } from "@/lib/signed-in-flag";
-import { SUPPORT_EMAIL, WHATSAPP_DISPLAY } from "@/lib/site-legal";
+import { SUPPORT_EMAIL, SUPPORT_PHONE_TEL } from "@/lib/site-legal";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -59,7 +59,7 @@ const orgLd = [
       {
         "@type": "ContactPoint",
         contactType: "customer support",
-        telephone: WHATSAPP_DISPLAY.replace(/\s+/g, ""),
+        telephone: SUPPORT_PHONE_TEL,
         email: SUPPORT_EMAIL,
         areaServed: "IN",
         availableLanguage: ["English", "Hindi"],

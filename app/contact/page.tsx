@@ -10,6 +10,9 @@ import {
   REGISTERED_ADDRESS,
   RESPONSE_TIME_BUSINESS_HOURS,
   SUPPORT_EMAIL,
+  SUPPORT_PHONE_DISPLAY,
+  SUPPORT_PHONE_TEL,
+  WHATSAPP_DISPLAY,
   whatsappUrl,
 } from "@/lib/site-legal";
 
@@ -57,7 +60,13 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="text-[#C25A3A] underline"
             >
-              Chat with us on WhatsApp
+              {WHATSAPP_DISPLAY}
+            </a>
+          </li>
+          <li>
+            <strong>Call:</strong>{" "}
+            <a href={`tel:${SUPPORT_PHONE_TEL}`} className="text-[#C25A3A] underline">
+              {SUPPORT_PHONE_DISPLAY}
             </a>
           </li>
           <li>
