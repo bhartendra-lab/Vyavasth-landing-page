@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { type FirstPurchaseOffer } from "@/lib/plans";
 import { trackEvent } from "@/lib/analytics";
-import { DASHBOARD_URL } from "@/lib/app-url";
+import { DASHBOARD_URL, LOGIN_URL } from "@/lib/app-url";
+import { SIGNUP_NOTE, withSignupSrc } from "@/lib/conversion-cta";
 import { type ExclusiveCoupon } from "@/lib/exclusive-offer";
 import { liveBulkOffer, mainCta, type PublicCoupon } from "@/lib/promo";
 import { useOfferCodes, useOffersHidden, useSignedIn } from "@/components/useSignedIn";
@@ -337,7 +338,7 @@ export default function Hero({
           <div className={styles["cta-row"]}>
             <Link
               className={styles.cta}
-              href={signedIn ? DASHBOARD_URL : main.href}
+              href={signedIn ? DASHBOARD_URL : withSignupSrc(main.href, `hero_${main.kind}`)}
               onClick={() => trackEvent(signedIn ? "dashboard_click" : "cta_click", { location: "hero", cta: main.kind })}
             >
               <span>{cta}</span>
@@ -345,7 +346,10 @@ export default function Hero({
                 <svg viewBox="0 0 18 18" fill="none" stroke="#fff" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.500 9h11M10 4.500L14.500 9 10 13.500" /></svg>
               </span>
             </Link>
-            <div className={styles.trust}>{trust}</div>
+            <div className={styles.trust}>
+              {trust}
+              {!signedIn && main.href === LOGIN_URL && <span className={styles.note}>{SIGNUP_NOTE}</span>}
+            </div>
           </div>
         </div>
 

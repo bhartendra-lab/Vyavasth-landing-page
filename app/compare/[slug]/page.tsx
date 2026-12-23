@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import ConversionCta from "@/components/ConversionCta";
 import { whatsappUrl } from "@/lib/site-legal";
 import { formatInr } from "@/lib/plans";
 import {
@@ -124,19 +125,7 @@ export default async function ComparePage({
             <h1 className={f.h1}>{c.h1}</h1>
             <p className={styles.muted}>Prices and features checked on {checked.label}.</p>
             <p className={styles.verdict}>{c.verdict}</p>
-            <div className={f.actions}>
-              <a
-                className={f.primary}
-                href={whatsappUrl("Hi, I am comparing Vyavasth with " + c.name)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Chat on WhatsApp
-              </a>
-              <Link className={f.secondary} href="/pricing">
-                See Vyavasth pricing
-              </Link>
-            </div>
+            <ConversionCta pageType="compare" pageSlug={c.slug} placement="top" competitor={c} />
           </div>
         </section>
 
@@ -304,7 +293,8 @@ export default async function ComparePage({
         </section>
 
         <section className={`${f.wrap}`} style={{ paddingBottom: "clamp(48px, 6vw, 84px)" }}>
-          <p className={styles.fine} style={{ marginTop: 0 }}>
+          <ConversionCta pageType="compare" pageSlug={c.slug} placement="end" competitor={c} />
+          <p className={styles.fine}>
             {c.name} is a trademark of its owner. Details about {c.name} come from its public website on{" "}
             {checked.label}. If something has changed, tell us on{" "}
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" style={{ color: "var(--terra)", textDecoration: "underline" }}>

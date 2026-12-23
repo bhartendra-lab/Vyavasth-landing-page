@@ -26,6 +26,7 @@
 .cta:hover .arr{background:var(--terra-hot);transform:scale(1.08)}
 .cta:hover .arr svg{transform:translateX(3px)}
 .trust{font-size:13.5px;font-weight:600;color:rgba(255,241,233,.86)}
+.trust .note{display:block;margin-top:4px;font-weight:500}
 
 /* second beat */
 .copy2{position:absolute;z-index:5;left:clamp(24px,7vw,120px);top:50%;width:min(36vw,470px);translate:0 -50%;color:var(--brown);opacity:0;will-change:transform,opacity;pointer-events:none}

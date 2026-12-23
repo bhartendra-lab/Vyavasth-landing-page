@@ -5,6 +5,7 @@ description: Camtom's free, monthly and yearly plans with 18% GST, what each pla
 date: 2026-12-21
 author: abhishek
 category: studio-business
+competitor: camtom
 ---
 
 ## The short answer

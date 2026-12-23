@@ -81,7 +81,9 @@ export function setConsent(choice: ConsentChoice) {
 // GTM's data model keeps values pushed earlier, so a `location` set by one
 // event would leak into the next event that maps it. Every event therefore
 // starts by clearing the shared parameter keys (undefined resets a key).
-const SHARED_PARAM_KEYS = ["location", "method", "plan", "purpose"] as const;
+const SHARED_PARAM_KEYS = [
+  "location", "method", "plan", "purpose", "cta", "page_type", "page_slug", "competitor",
+] as const;
 
 /**
  * Push a custom event to the dataLayer. GTM decides what to do with it (GA4

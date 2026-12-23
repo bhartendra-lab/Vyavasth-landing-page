@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import ConversionCta from "@/components/ConversionCta";
 import { PAGE_META } from "@/lib/page-meta";
 import { whatsappUrl } from "@/lib/site-legal";
 import { CHECKED_ON_LABEL, COMPETITORS, HUB_ONLY, checkedOf } from "@/lib/compare-data";
@@ -180,6 +181,10 @@ export default async function CompareHubPage() {
             </a>{" "}
             and we will update this page.
           </p>
+        </section>
+
+        <section className={f.wrap} style={{ paddingBottom: "clamp(48px, 6vw, 84px)" }}>
+          <ConversionCta pageType="compare" pageSlug="hub" placement="end" />
         </section>
       </main>
       <Footer />

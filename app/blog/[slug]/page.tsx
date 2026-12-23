@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { whatsappUrl } from "@/lib/site-legal";
+import ConversionCta from "@/components/ConversionCta";
+import { competitorBySlug } from "@/lib/compare-data";
 import { authorById } from "@/lib/blog/authors";
 import {
   CATEGORY_LABELS,
+  CTA_MARKER,
   formatPostDate,
   pageTitle,
   postBySlug,
@@ -77,6 +79,15 @@ export default async function BlogPostPage({
   const category = CATEGORY_LABELS[post.category];
   const more = relatedPosts(post, today);
   const toc = post.headings.filter((h) => h.text !== FAQ_HEADING);
+
+  const competitor = post.competitor ? competitorBySlug(`vyavasth-vs-${post.competitor}`) : undefined;
+  const cta = {
+    pageType: competitor ? "price_post" : "blog",
+    pageSlug: post.slug,
+    topic: post.title,
+    competitor,
+  } as const;
+  const [beforeCta, afterCta] = post.html.split(CTA_MARKER);
 
   const jsonLd: object[] = [
     {
@@ -179,7 +190,15 @@ export default async function BlogPostPage({
             </nav>
           )}
 
-          <div className={styles.prose} dangerouslySetInnerHTML={{ __html: post.html }} />
+          <div className={styles.prose} dangerouslySetInnerHTML={{ __html: beforeCta }} />
+          {afterCta !== undefined && (
+            <>
+              <div className="my-8">
+                <ConversionCta {...cta} placement="inline" />
+              </div>
+              <div className={styles.prose} dangerouslySetInnerHTML={{ __html: afterCta }} />
+            </>
+          )}
 
           <aside
             className="mt-12 rounded-xl p-5 text-sm bg-white border border-[rgba(26,18,8,0.08)]"
@@ -197,23 +216,13 @@ export default async function BlogPostPage({
             </p>
           </aside>
 
-          <section className="mt-12 flex flex-col gap-3">
-            <p className="m-0 text-lg font-semibold">Deliver your next wedding on Vyavasth.</p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <a
-                href={whatsappUrl("Hi, I read your blog post: " + post.title)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-semibold text-white transition-all duration-200 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25A3A]/50 no-underline w-full sm:w-auto text-center"
-                style={{ backgroundColor: "#C25A3A", fontFamily: "var(--font-dm-sans)" }}
-              >
-                Chat on WhatsApp
-              </a>
+          <div className="mt-12">
+            <ConversionCta {...cta} placement="end">
               <Link href="/features" className={link}>
                 See features
               </Link>
-            </div>
-          </section>
+            </ConversionCta>
+          </div>
 
           {more.length > 0 && (
             <section className="mt-12">

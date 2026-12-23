@@ -4,7 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import TrackedLink from "@/components/TrackedLink";
 import { useOfferCodes, useOffersHidden, useSignedIn } from "@/components/useSignedIn";
-import { DASHBOARD_URL } from "@/lib/app-url";
+import { DASHBOARD_URL, LOGIN_URL } from "@/lib/app-url";
+import { SIGNUP_NOTE, withSignupSrc } from "@/lib/conversion-cta";
 import { type ExclusiveCoupon } from "@/lib/exclusive-offer";
 import { liveBulkOffer, mainCta, type PublicCoupon } from "@/lib/promo";
 import { type FirstPurchaseOffer } from "@/lib/plans";
@@ -63,7 +64,7 @@ export default function CtaSection({
         </p>
         <TrackedLink
           className={styles.btn}
-          href={signedIn ? DASHBOARD_URL : main.href}
+          href={signedIn ? DASHBOARD_URL : withSignupSrc(main.href, `closing_${main.kind}`)}
           event={signedIn ? "dashboard_click" : "cta_click"}
           eventParams={{ location: "bottom_cta", cta: main.kind }}
         >
@@ -82,11 +83,18 @@ export default function CtaSection({
             </svg>
           </span>
         </TrackedLink>
+        {!signedIn && main.href === LOGIN_URL && <div className={styles.note}>{SIGNUP_NOTE}</div>}
         <div className={styles.alt}>
           or{" "}
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+          <TrackedLink
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            event="contact_click"
+            eventParams={{ method: "whatsapp", location: "bottom_cta" }}
+          >
             chat with us on WhatsApp
-          </a>
+          </TrackedLink>
         </div>
       </div>
     </section>

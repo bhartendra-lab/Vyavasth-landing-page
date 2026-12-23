@@ -5,6 +5,7 @@ description: Every Photon Weddifly plan in rupees, from photo selection to AI fa
 date: 2026-12-21
 author: abhishek
 category: studio-business
+competitor: photon-weddifly
 ---
 
 ## The short answer

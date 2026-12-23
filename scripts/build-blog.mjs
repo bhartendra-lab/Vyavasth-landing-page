@@ -18,7 +18,7 @@ const CATEGORIES = [
   "events",
   "industry",
 ];
-const KNOWN_KEYS = ["title", "seoTitle", "description", "author", "date", "updated", "category"];
+const KNOWN_KEYS = ["title", "seoTitle", "description", "author", "date", "updated", "category", "competitor"];
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG_RE = /^[a-z0-9-]+$/;
 const FAQ_HEADING = "Frequently asked questions";
@@ -27,6 +27,11 @@ const EM_DASH = "\u2014";
 // {{youtube ID | Title | YYYY-MM-DD | Caption}} alone on a line
 const YOUTUBE_LINE_RE = /^\{\{youtube\b(.*)\}\}\s*$/;
 const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+// {{cta}} alone on a line. The page swaps the marker for the inline ConversionCta.
+const CTA_LINE_RE = /^\{\{cta\}\}\s*$/;
+// Same as CTA_MARKER in lib/blog/index.ts.
+const CTA_MARKER = "<!--cta-->";
 
 // Authors: import lib/blog/authors.ts (Node strips TypeScript types on current
 // versions); on an older Node, read the ids and "bio: null" entries from the file.
@@ -45,6 +50,11 @@ async function loadAuthors() {
   }
 }
 const AUTHORS = await loadAuthors();
+
+// Competitor keys: the /compare slugs without "vyavasth-vs-".
+const COMPETITOR_KEYS = [
+  ...readFileSync(join(ROOT, "lib", "compare-data.ts"), "utf8").matchAll(/^\s*slug: "vyavasth-vs-([a-z0-9-]+)"/gm),
+].map((m) => m[1]);
 
 const errors = [];
 const warnings = [];
@@ -125,6 +135,37 @@ function embedVideos(file, body) {
     return `\n${youtubeHtml(video)}\n`;
   });
   return { body: out.join("\n"), videos };
+}
+
+/** Swaps the {{cta}} line, if there is one, for the marker. Fails when it sits in a list, a table, a paragraph or the FAQ. */
+function markCta(file, body) {
+  const lines = body.split("\n");
+  const at = lines.flatMap((l, i) => (CTA_LINE_RE.test(l) ? [i] : []));
+  if (body.split("{{cta").length - 1 !== at.length) fail(file, "{{cta}} must be alone on its own line");
+  if (at.length > 1) fail(file, "only one {{cta}} is allowed");
+  if (at.length !== 1) return body;
+  const [i] = at;
+  const before = lines.slice(0, i);
+  const after = lines.slice(i + 1);
+  if (before.at(-1)?.trim() || after[0]?.trim()) fail(file, "{{cta}} needs a blank line before and after it");
+  if (before.some((l) => l.trim() === `## ${FAQ_HEADING}`)) fail(file, "{{cta}} cannot sit in the FAQ");
+  const next = after.find((l) => l.trim()) ?? "";
+  const lastBlock = before.findLast((l) => l.trim()) ?? "";
+  const inList = /^(\s+\S|\s*([-*+]|\d+\.)\s)/;
+  if (inList.test(next) && inList.test(lastBlock)) fail(file, "{{cta}} cannot sit inside a list");
+  lines[i] = CTA_MARKER;
+  return lines.join("\n");
+}
+
+/** With no {{cta}} in the post, the marker goes just before the second H2. */
+function placeCta(file, html) {
+  if (html.includes(CTA_MARKER)) return html;
+  const second = [...html.matchAll(/<h2 id=/g)][1];
+  if (!second) {
+    warn(file, "fewer than two H2s, so no inline CTA");
+    return html;
+  }
+  return html.slice(0, second.index) + CTA_MARKER + "\n" + html.slice(second.index);
 }
 
 const stripTags = (html) => html.replace(/<[^>]+>/g, "");
@@ -238,6 +279,9 @@ for (const file of files) {
   if (fm.category && !CATEGORIES.includes(fm.category)) {
     fail(file, `category "${fm.category}" must be one of: ${CATEGORIES.join(", ")}`);
   }
+  if (fm.competitor && !COMPETITOR_KEYS.includes(fm.competitor)) {
+    fail(file, `competitor "${fm.competitor}" must be one of: ${COMPETITOR_KEYS.join(", ")}`);
+  }
   for (const key of ["title", "seoTitle", "description"]) {
     if (fm[key] && fm[key].includes(EM_DASH)) fail(file, `${key} contains an em dash`);
   }
@@ -250,11 +294,12 @@ for (const file of files) {
       break;
     }
   }
-  const { body: withVideos, videos } = embedVideos(file, body);
+  const { body: withVideos, videos } = embedVideos(file, markCta(file, body));
   if (errors.length > before) continue;
 
   const rendered = marked.parse(withVideos, { gfm: true, async: false });
-  const { html, headings } = postProcess(rendered);
+  const { html: processed, headings } = postProcess(rendered);
+  const html = placeCta(file, processed);
   const faqs = extractFaqs(body);
   const words = stripTags(html).split(/\s+/).filter(Boolean).length;
 
@@ -274,6 +319,7 @@ for (const file of files) {
     date: fm.date,
     ...(fm.updated ? { updated: fm.updated } : {}),
     category: fm.category,
+    ...(fm.competitor ? { competitor: fm.competitor } : {}),
     image: existsSync(join(OG_DIR, `${slug}.png`)) ? `/blog/og/${slug}.png` : DEFAULT_IMAGE,
     html,
     faqs,

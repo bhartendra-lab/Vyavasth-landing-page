@@ -5,6 +5,7 @@ description: Every Kwikpic plan with 18% GST added, how its photo counting and q
 date: 2026-12-21
 author: abhishek
 category: studio-business
+competitor: kwikpic
 ---
 
 ## The short answer

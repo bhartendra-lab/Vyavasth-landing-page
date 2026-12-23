@@ -4,6 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import ConversionCta from "@/components/ConversionCta";
+import TrackedLink from "@/components/TrackedLink";
+import YoutubeEmbed from "@/components/YoutubeEmbed";
 import { whatsappUrl } from "@/lib/site-legal";
 import { featureBySlug, sectionId, type Figure } from "@/lib/feature-pages";
 import { competitorBySlug } from "@/lib/compare-data";
@@ -150,9 +153,16 @@ export default async function FeaturePage({
               <p className={styles.lede}>{lede}</p>
               {p.updated && <p className={styles.updated}>Last updated {longDate(p.updated)}</p>}
               <div className={styles.actions}>
-                <a className={styles.primary} href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <TrackedLink
+                  className={styles.primary}
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  event="contact_click"
+                  eventParams={{ method: "whatsapp", location: "hero", page_type: "feature", page_slug: p.slug }}
+                >
                   Chat on WhatsApp
-                </a>
+                </TrackedLink>
                 <Link className={styles.secondary} href="/pricing">
                   See pricing
                 </Link>
@@ -217,14 +227,7 @@ export default async function FeaturePage({
             <h2 className={styles.h2}>Watch it in action</h2>
             <figure className={styles.video}>
               <div className={styles.videoFrame}>
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${p.youtube.id}?rel=0`}
-                  title={p.youtube.title}
-                  loading="lazy"
-                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
+                <YoutubeEmbed id={p.youtube.id} title={p.youtube.title} />
               </div>
               <figcaption className={styles.cap}>{p.youtube.caption}</figcaption>
               {p.youtube.alt && (
@@ -389,9 +392,16 @@ export default async function FeaturePage({
               </nav>
               <div className={styles.railCard}>
                 <p>See it on your next wedding.</p>
-                <a className={styles.primary} href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <TrackedLink
+                  className={styles.primary}
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  event="contact_click"
+                  eventParams={{ method: "whatsapp", location: "rail", page_type: "feature", page_slug: p.slug }}
+                >
                   Chat on WhatsApp
-                </a>
+                </TrackedLink>
                 <p className={styles.railLink}>
                   <Link href="/pricing" style={{ color: "var(--terra)", fontWeight: 600, textDecoration: "underline" }}>
                     See pricing
@@ -449,12 +459,15 @@ export default async function FeaturePage({
         </section>
 
         <div className={styles.wrap}>
-          <section className={styles.final}>
-            <h2>See it on your next wedding.</h2>
-            <a className={styles.primary} href={whatsapp} target="_blank" rel="noopener noreferrer">
-              Chat on WhatsApp
-            </a>
-          </section>
+          <div className={styles.final}>
+            <ConversionCta
+              pageType="feature"
+              pageSlug={p.slug}
+              placement="end"
+              topic={p.navLabel}
+              video={p.youtube ?? null}
+            />
+          </div>
         </div>
       </main>
       <Footer />

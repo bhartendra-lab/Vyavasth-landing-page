@@ -24,8 +24,11 @@ export type BlogPost = {
   /** YYYY-MM-DD */
   updated?: string;
   category: BlogCategory;
+  /** Set when the post is about one competitor: its /compare slug without "vyavasth-vs-". */
+  competitor?: string;
   /** Share image path, per-post if public/blog/og/{slug}.png exists. */
   image: string;
+  /** Holds one CTA_MARKER, where the page puts the inline ConversionCta. */
   html: string;
   faqs: { q: string; a: string }[];
   /** YouTube videos embedded in the post. */
@@ -35,6 +38,9 @@ export type BlogPost = {
   /** h2 headings, for anchor links. */
   headings: { id: string; text: string }[];
 };
+
+/** Written by scripts/build-blog.mjs; keep the two the same. */
+export const CTA_MARKER = "<!--cta-->";
 
 export const CATEGORY_LABELS: Record<BlogCategory, string> = {
   delivery: "Delivery",

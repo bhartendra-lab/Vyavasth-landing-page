@@ -13,6 +13,7 @@
 .btn:hover{transform:translateY(-2px) scale(1.03)}
 .btn span{width:40px;height:40px;border-radius:50%;background:#C25A3A;display:grid;place-items:center}
 .btn svg{width:18px;height:18px}
+.note{margin-top:14px;font-size:14px;font-weight:500;color:rgba(255,241,233,.86)}
 .alt{margin-top:18px;font-size:14px;font-weight:600;color:rgba(255,241,233,.7)}
 .alt a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
 @media (max-width:600px){ .btn{height:56px;font-size:15.5px;padding:0 10px 0 22px;gap:12px} }
