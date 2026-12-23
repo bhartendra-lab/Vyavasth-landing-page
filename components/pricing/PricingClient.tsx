@@ -220,7 +220,7 @@ export default function PricingClient({ plans }: { plans: Plan[] }) {
                 </span>
               </li>
               <li><Tick />Unused events never expire</li>
-              <li className={styles.catch}><Clock />Each event stays live for {EVENT_VALIDITY_MONTHS} months from the day you create it</li>
+              <li className={styles.catch}><Clock />Each event stays live for {EVENT_VALIDITY_MONTHS} months from your first upload</li>
             </ul>
             <span className={styles.sp}></span>
             <a

@@ -221,7 +221,7 @@ test("weight4kOf / uploadLimitHeadline: the plan's figures, or no figure at all"
 
 test("payPerEventTerms: how long an event lives and what extending it costs, from the plan", () => {
   const terms = payPerEventTerms(eventPlan());
-  assert.equal(terms[5], "Each event stays live for 3 months from the day you create it. Unused events never expire.");
+  assert.equal(terms[5], "Each event stays live for 3 months from your first upload to it, not from the day you create it. Unused events never expire.");
   assert.equal(
     terms[6],
     "Need it for longer? Before an event closes, you or your Client can extend it: 3 months for ₹199, 6 months for ₹299 or 12 months for ₹499, GST included. The time is added to the date the event was due to close.",
@@ -236,10 +236,10 @@ test("payPerEventTerms: how long an event lives and what extending it costs, fro
   const edited = payPerEventTerms(
     eventPlan({ validity_base_days: 45, validity_extension_options: [{ months: 6, price: 249.5 }, { months: 1, price: 99 }] }),
   );
-  assert.equal(edited[5], "Each event stays live for 45 days from the day you create it. Unused events never expire.");
+  assert.equal(edited[5], "Each event stays live for 45 days from your first upload to it, not from the day you create it. Unused events never expire.");
   assert.ok(edited[6].includes("you or your Client can extend it: 1 month for ₹99 or 6 months for ₹249.50, GST included."));
   const single = payPerEventTerms(eventPlan({ validity_base_days: 30, validity_extension_options: [{ months: 3, price: 199 }] }));
-  assert.equal(single[5], "Each event stays live for 1 month from the day you create it. Unused events never expire.");
+  assert.equal(single[5], "Each event stays live for 1 month from your first upload to it, not from the day you create it. Unused events never expire.");
   assert.ok(single[6].includes("can extend it: 3 months for ₹199, GST included."));
 });
 

@@ -74,7 +74,7 @@ export function buildPricingFaqGroups(figures: HomeFigures): PricingFaqGroup[] {
       items: [
         {
           q: "How long does an event stay live?",
-          a: `On pay per event, each event stays live for ${EVENT_VALIDITY_MONTHS} months from the day you create it, not the day you buy it. Event credits themselves never expire: buy four, use one this month and three next year.`,
+          a: `On pay per event, each event stays live for ${EVENT_VALIDITY_MONTHS} months from your first upload to it, not from the day you buy it or create it. Event credits themselves never expire: buy four, use one this month and three next year.`,
         },
         {
           q: "How does storage work?",

@@ -17,7 +17,7 @@ import {
 } from "./plans.ts";
 
 /**
- * How long a pay-per-event event stays live after it is created. Marketing
+ * How long a pay-per-event event stays live after its first upload. Marketing
  * copy, not an API field; the pricing page already stated this before the
  * redesign.
  */

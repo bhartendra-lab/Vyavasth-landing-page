@@ -205,8 +205,8 @@ export default async function TermsPage() {
         </p>
         <p>
           <strong>Event validity and extension.</strong> An event bought one at
-          a time stays live for <strong>{lifetime}</strong> from the day it is
-          created. Before it closes, the studio, or a client the studio has
+          a time stays live for <strong>{lifetime}</strong> from the day the
+          first photo is uploaded to it. Before it closes, the studio, or a client the studio has
           added to that event, may pay to keep it live for longer
           {validityOptions.length > 0 ? (
             <>

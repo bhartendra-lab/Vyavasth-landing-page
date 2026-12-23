@@ -38,7 +38,7 @@ FotoOwl, PicPapaya and Samaro do not sell single events to photographers; their 
 
 ## How long does an event stay live?
 
-Each Vyavasth event stays live for 3 months from the day you create it. Before it closes, you or your client can extend it:
+Each Vyavasth event stays live for 3 months from your first upload to it, so you can create events in advance without losing any time. Before it closes, you or your client can extend it:
 
 | Extension | Price |
 |---|---|

@@ -53,7 +53,7 @@ export type Plan = {
   /** One capacity block as charged, GST included. */
   photo_cap_addon_price_with_gst?: number | null;
   first_purchase_offer?: FirstPurchaseOffer | null;
-  /** Days a pay-per-event event stays live from the day it is created. */
+  /** Days a pay-per-event event stays live from its first upload. */
   validity_base_days?: number | null;
   /** Paid validity extensions on sale: months added to an event's current end
    *  date, for a price in rupees. */
@@ -340,7 +340,7 @@ export function payPerEventTerms(
           "Extra capacity belongs to that one event. It cannot be moved to another event and is not refundable.",
         ]
       : []),
-    `Each event stays live for ${lifetime} from the day you create it. Unused events never expire.`,
+    `Each event stays live for ${lifetime} from your first upload to it, not from the day you create it. Unused events never expire.`,
     ...(options.length
       ? [
           `Need it for longer? Before an event closes, you or your Client can extend it: ${validityOptionsSentence(options)}, ${note}. The time is added to the date the event was due to close.`,

@@ -102,7 +102,7 @@ function faqsOf(f: Figures): { q: string; a: string }[] {
     {
       q: "Do event credits expire?",
       a: f.lifetime
-        ? `No. Buy several events and use them whenever you shoot. Each event's gallery stays live for ${f.lifetime} from the day you create it.`
+        ? `No. Buy several events and use them whenever you shoot. Each event's gallery stays live for ${f.lifetime} from your first upload to it.`
         : `No. Buy several events and use them whenever you shoot. ${SEE_PRICES}`,
     },
     {
@@ -192,7 +192,7 @@ export default async function PayPerEventPage() {
       ? `Up to ${formatCount(f.capTerms.cap)} photo uploads per event. Deleted photos still count. Need more? Add ${addon.size} uploads for ${addon.price}.`
       : SEE_PRICES,
     f.lifetime
-      ? `The gallery stays live for ${f.lifetime} from the day you create the event.`
+      ? `The gallery stays live for ${f.lifetime} from your first upload to the event.`
       : SEE_PRICES,
     f.extensions.length > 0
       ? `Extend it later: ${f.extensions.map((o) => `${months(o.months)} for ${formatPrice(o.price)}`).join(", ")}, ${gstNote(f.inclusive)}.`
