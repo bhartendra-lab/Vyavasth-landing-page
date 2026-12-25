@@ -328,12 +328,14 @@ export default function Hero({
         </div>
 
         <div className={styles.copy} ref={copyRef}>
+          {/* Who this is for, before anything else: guests and other businesses were signing up. */}
+          <p className={styles.aud}>For photography studios</p>
           <h1 className={styles.h1}>
             <span className={cx(styles.ln, styles.ln1)}>Deliver more.</span>
             <span className={cx(styles.ln, styles.ln2)}>This wedding season.</span>
           </h1>
           <p className={styles.sub}>
-            One link. One selfie. Every guest gets their own photos while the function is still on.
+            Share one link. Every guest takes a selfie and gets their own photos while the function is still on.
           </p>
           <div className={styles["cta-row"]}>
             <Link
@@ -361,9 +363,9 @@ export default function Hero({
             Guests open your link, take one selfie, and see only their own photos. No scrolling through four thousand frames. No WhatsApp messages asking you to find them.
           </p>
           <div className={styles.steps}>
-            <span><b>1</b>Open the link</span>
-            <span><b>2</b>Take a selfie</span>
-            <span><b>3</b>Get your photos</span>
+            <span><b>1</b>Guest opens link</span>
+            <span><b>2</b>Takes a selfie</span>
+            <span><b>3</b>Gets photos</span>
           </div>
         </div>
       </div>
