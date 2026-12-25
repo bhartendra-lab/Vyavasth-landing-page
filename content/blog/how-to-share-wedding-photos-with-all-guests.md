@@ -3,6 +3,7 @@ title: How to share wedding photos with all the guests, without 40 WhatsApp grou
 seoTitle: How to share wedding photos with all guests
 description: Four ways to share wedding photos with hundreds of guests, from WhatsApp groups to face search galleries, and which one works for an Indian wedding.
 date: 2026-10-18
+updated: 2026-12-25
 author: bhartendra
 category: guest-experience
 ---
@@ -39,7 +40,7 @@ For a small function, a shared Google Photos album or Drive folder is fine. For 
 - **Good for:** any wedding with more than a few dozen guests.
 - **Problems:** it costs a subscription or a per-event fee, and guests need to agree to face search. Good galleries make this opt-in and let guests skip it.
 
-[Face search galleries](/features/face-search-photo-sharing) also work during the wedding, so guests can see Haldi photos before the Sangeet starts.
+[Face search galleries](/features/face-search-photo-sharing) also work during the wedding, so guests can see Haldi photos before the Sangeet starts. If you run a studio, see what to check in [wedding QR photo delivery software](/features/wedding-qr-photo-delivery-software).
 
 <figure style="margin:1.6em auto;max-width:320px;"><img src="/blog/img/guest-welcome.jpg" alt="Wedding gallery welcome screen on a phone with a Find my photos button" width="600" height="1299" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(26,18,8,0.08)" /><figcaption style="font-size:14px;color:#7A6F63;margin-top:8px;text-align:center">What a guest sees after scanning the QR: the studio-branded gallery and a Find my photos button.</figcaption></figure>
 

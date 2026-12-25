@@ -8,7 +8,7 @@
 export type Table = { caption: string; head: string[]; rows: string[][] };
 export type Figure = { src: string; alt: string; caption: string; width: number; height: number; mobile?: boolean };
 export type Step = { title: string; text: string; image?: Figure };
-export type Section = { h2: string; paragraphs?: string[]; bullets?: string[]; table?: Table; figure?: Figure };
+export type Section = { h2: string; paragraphs?: string[]; bullets?: string[]; table?: Table; figure?: Figure; /** One in-site link under the text. */ link?: { href: string; label: string } };
 export type FeatureVideo = { src: string; poster: string; caption: string; width: number; height: number; youtubeId?: string };
 export type FaqItem = { q: string; a: string };
 export type Quote = { text: string; studio: string; city: string };
@@ -24,6 +24,8 @@ export type FeaturePage = {
   summary: string;
   /** One short line under the h1, max ~110 chars. Falls back to the first sentence of `summary`. */
   lede?: string;
+  /** Show the whole summary under the h1, then the live per-event price sentence (lib/feature-price.ts). */
+  showEventPrice?: boolean;
   /** Main visual for the hero. Falls back to the first section figure, else no image. */
   hero?: Figure;
   /** 3 or 4 short benefit cards. Section hidden when absent. */
@@ -208,6 +210,10 @@ export const FEATURE_PAGES: FeaturePage[] = [
         q: "Can relatives select photos too?",
         a: "Yes. Anyone you share the gallery with can like photos. You decide whose likes count by filtering by host, team or guest.",
       },
+      {
+        q: "Album ke liye photo selection online kaise karein?",
+        a: "Couple aur family gallery ka link ya QR phone par kholte hain aur pasand ki photos like karte hain. Couple har album ke liye alag collection bana sakta hai, jaise Bride side album ya Groom side album. Selection final hone par studio unhi photos ki original files dhoondh kar editor ko de deta hai.",
+      },
     ],
     updated: "2026-11-20",
     fit: {
@@ -355,6 +361,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
           "Face search can be turned off for a single event if the family prefers a passcode-only gallery.",
           "Your logo, colours and watermark on every screen of the gallery.",
         ],
+        link: { href: "/features/wedding-qr-photo-delivery-software", label: "See the wedding QR photo delivery software for studios" },
       },
       {
         h2: "Privacy the family can trust",
@@ -383,6 +390,10 @@ export const FEATURE_PAGES: FeaturePage[] = [
       {
         q: "Can I turn face search off for one event?",
         a: "Yes. Switch face search off for any single event. Guests then browse the gallery, and the full gallery opens with the family's passcode.",
+      },
+      {
+        q: "Face scan se photo kaise milti hai?",
+        a: "Guest QR scan karke gallery kholta hai, WhatsApp number ya Google se sign in karta hai aur ek selfie leta hai. Vyavasth us chehre wali photos dhoondh kar My Photos mein dikha deta hai. Koi app install nahi karni padti.",
       },
     ],
     updated: "2026-11-04",
@@ -578,6 +589,109 @@ export const FEATURE_PAGES: FeaturePage[] = [
     compare: ["vyavasth-vs-kwikpic", "vyavasth-vs-pixieset"],
     related: ["face-search-photo-sharing", "live-photo-delivery", "album-selection"],
     whatsappText: "Hi, I want to know how Vyavasth helps with Google reviews",
+  },
+
+  // ─────────────────────────── QR photo delivery ───────────────────────────
+  {
+    slug: "wedding-qr-photo-delivery-software",
+    navLabel: "QR photo delivery",
+    title: "Wedding QR photo delivery software for studios | Vyavasth",
+    metaDescription:
+      "Guests scan one QR, take a selfie and get their wedding photos. One reusable QR for your studio, album selection included. Pay per event.",
+    h1: "Wedding QR photo delivery software for studios",
+    summary:
+      "Vyavasth is QR photo delivery software for wedding photography studios in India. Guests scan one QR code, take a selfie in their phone's browser and see only the photos they are in, with no app to install.",
+    showEventPrice: true,
+    youtube: {
+      id: "7XEKSTewBLA",
+      title: "Creating an event on Vyavasth",
+      uploadDate: "2026-12-01",
+      caption: "Creating an event, from names and dates to the gallery link and QR.",
+    },
+    stepsHeading: "How QR photo delivery works on Vyavasth",
+    steps: [
+      {
+        title: "Create the event",
+        text: "Add the names and dates, and the event gets its own gallery link and QR.",
+      },
+      {
+        title: "Place the QR where guests are",
+        text: "Put it on the standee, the invitation or the family WhatsApp group.",
+      },
+      {
+        title: "Guests scan and take one selfie",
+        text: "They sign in with their WhatsApp number or Google, take a selfie and see My Photos, the photos they are in. New photos are added as you upload.",
+      },
+      {
+        title: "The couple picks album photos",
+        text: "Album selection happens in the same gallery, so there is no second link to send.",
+      },
+    ],
+    sections: [
+      {
+        h2: "From scan to final album list",
+        paragraphs: [
+          "QR delivery usually ends when guests get their photos. On Vyavasth, the couple's album selection happens in the same gallery. The couple and family like photos, build a collection for each album and send you the final selection.",
+          "You then locate the original files for those photos on your own laptop and hand one folder to your editor.",
+        ],
+        link: { href: "/features/album-selection", label: "See how album selection works" },
+      },
+      {
+        h2: "One studio QR, printed once",
+        paragraphs: [
+          "Your branded studio QR points at whichever wedding is live. Print the standee once and use it all season, instead of printing a new QR for every event.",
+        ],
+        figure: { src: "/blog/img/access-sharing.jpg", alt: "Vyavasth Access and Sharing screen with the guest message, event QR and gallery preferences", caption: "Access & Sharing: one link or QR to share, with switches for each event.", width: 800, height: 675 },
+      },
+      {
+        h2: "What the studio gets in every event",
+        bullets: [
+          "Face search: each guest finds their own photos with one selfie.",
+          "Album selection, with filters for the bride's side and the groom's side.",
+          "Locate Originals, which finds the original files of the selected photos on your laptop.",
+          "Your logo on every screen of the gallery, and your watermark on the photos.",
+          "A Google review prompt for your studio inside the gallery.",
+          "Switches for each event, to turn face search or downloads on or off.",
+        ],
+      },
+      {
+        h2: "What to check before you choose QR delivery software",
+        bullets: [
+          "What must a guest do after scanning? On Vyavasth they sign in with a WhatsApp number or Google and take one selfie, all in the browser.",
+          "Can one QR be reused? Yes, your studio QR points at the wedding that is live.",
+          "How long does the gallery stay live, and counted from when? On pay per event, the time counts from your first upload to the event, not from the day you create or buy it. The pricing page shows the current period.",
+          "Does the price include GST? The pricing page says so beside each price, so you know the full amount before you pay.",
+          "Is album selection included? Yes, on every plan, including pay per event.",
+        ],
+      },
+    ],
+    quote: WEDDING_BOOTH,
+    faqs: [
+      {
+        q: "What is wedding QR photo delivery software?",
+        a: "It is software that gives a wedding gallery a QR code, so guests can open their photos by scanning it. On Vyavasth, a guest scans the QR, takes one selfie and sees only the photos they are in, while the studio manages uploads, branding and album selection from one place.",
+      },
+      {
+        q: "Do guests need an app or a login?",
+        a: "They do not need an app. The gallery opens in the phone's browser, and guests sign in with their WhatsApp number or Google so their photos and likes stay with them.",
+      },
+      {
+        q: "Can I use the same QR for every wedding?",
+        a: "Yes. Your branded studio QR points at whichever wedding is live, so one printed standee works all season. Each event also has its own link and QR for invitations and family groups.",
+      },
+      {
+        q: "Can the couple select album photos from the same QR gallery?",
+        a: "Yes. The couple and family like photos in the same gallery, and the couple can build a collection for each album. You see their selection and locate the original files for your editor.",
+      },
+      {
+        q: "QR wali photo delivery kaise kaam karti hai?",
+        a: "Studio event banata hai aur uska QR standee, invitation ya family WhatsApp group mein lagata hai. Guest QR scan karke WhatsApp number ya Google se sign in karta hai, ek selfie leta hai aur apni photos dekh leta hai. Couple usi gallery mein album ki photos bhi select kar sakta hai.",
+      },
+    ],
+    updated: "2026-12-25",
+    compare: ["vyavasth-vs-kwikpic", "vyavasth-vs-fotoowl", "vyavasth-vs-samaro", "vyavasth-vs-facesnap"],
+    related: ["face-search-photo-sharing", "album-selection", "live-photo-delivery"],
+    whatsappText: "Hi, I want to know about QR photo delivery on Vyavasth",
   },
 ];
 

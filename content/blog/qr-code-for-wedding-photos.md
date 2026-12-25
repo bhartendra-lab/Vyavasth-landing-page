@@ -3,6 +3,7 @@ title: QR code for wedding photos: how it works and where to put it
 seoTitle: QR code for wedding photos: how it works
 description: How a wedding photo QR code works, what to print on it, where to place it at an Indian wedding venue, and the mistakes that stop guests from scanning.
 date: 2026-10-18
+updated: 2026-12-25
 author: bhartendra
 category: guest-experience
 ---
@@ -21,7 +22,7 @@ A QR code for wedding photos lets every guest open the photo gallery by pointing
 
 ## Use one QR for every wedding
 
-If the QR points to a fixed gallery, you need a new print for every event. A better setup is one branded QR for the studio that you point at whichever wedding is live. You print the standee once and reuse it all season.
+If the QR points to a fixed gallery, you need a new print for every event. A better setup is one branded QR for the studio that you point at whichever wedding is live. You print the standee once and reuse it all season. That is how Vyavasth, a [wedding QR photo delivery software](/features/wedding-qr-photo-delivery-software) for studios, does it.
 
 ## What to print with the QR
 

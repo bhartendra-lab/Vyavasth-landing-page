@@ -10,6 +10,8 @@ import YoutubeEmbed from "@/components/YoutubeEmbed";
 import { whatsappUrl } from "@/lib/site-legal";
 import { featureBySlug, sectionId, type Figure } from "@/lib/feature-pages";
 import { competitorBySlug } from "@/lib/compare-data";
+import { eventPriceSentence } from "@/lib/feature-price";
+import { getPlans } from "@/lib/vyavasth-api";
 import { videoObject } from "@/lib/youtube";
 import HeroVideo from "../HeroVideo";
 import styles from "../feature.module.css";
@@ -131,7 +133,11 @@ export default async function FeaturePage({
     .map((slug) => competitorBySlug(slug))
     .filter((c): c is NonNullable<typeof c> => c !== undefined);
   const changelog = [...(p.changelog ?? [])].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 5);
-  const lede = p.lede ?? firstSentence(p.summary);
+  let lede = p.lede ?? firstSentence(p.summary);
+  if (p.showEventPrice) {
+    const plans = await getPlans();
+    lede = `${p.summary} ${eventPriceSentence(plans.ok ? plans.data.plans : [])}`;
+  }
   const whatsapp = whatsappUrl(p.whatsappText);
 
   return (
@@ -321,6 +327,13 @@ export default async function FeaturePage({
                         {paragraphs}
                         {bullets}
                       </>
+                    )}
+                    {s.link && (
+                      <p>
+                        <Link href={s.link.href} style={{ color: "var(--terra)", textDecoration: "underline" }}>
+                          {s.link.label}
+                        </Link>
+                      </p>
                     )}
                     {figure && (
                       <figure className={`${styles.fig} ${figure.mobile ? styles.mobile : ""}`}>

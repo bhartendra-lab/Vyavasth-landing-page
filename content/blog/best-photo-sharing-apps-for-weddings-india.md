@@ -3,7 +3,7 @@ title: "10 best photo sharing apps for weddings in India (2026)"
 seoTitle: "10 best wedding photo sharing apps in India (2026)"
 description: Vyavasth, Kwikpic, FotoOwl, Samaro, PicPapaya, FaceSnap, Photomall, Kamero, Pixieset and Pic-Time compared on price, face search and album selection.
 date: 2026-11-18
-updated: 2026-11-21
+updated: 2026-12-25
 author: abhishek
 category: delivery
 ---
@@ -61,6 +61,7 @@ Plan sizes are not like for like: some apps count photos, some count GB, some co
 
 - **What it does:** guests find their photos with one selfie, live during the event. Photos are sorted by function (haldi, mehendi, sangeet, wedding, reception). After the wedding, family members like photos, and the couple builds a collection for each album, calendar or table book, with filters for the bride's side, groom's side, a person or total likes. Locate Originals then copies the selected photos and their RAW files from your laptop into one folder for the editor. Every gallery has a Google review prompt.
 - **Album selection, in detail:** the couple decides who can edit the selection (up to six people) from their own Guest Control screen, everyone else can still like photos, and the couple sends the final selection when each collection is ready. You set the album size for each collection, so everyone sees "182 of 250" while they choose. Guests and the family can tap faces in the gallery to see only the photos with those people in them.
+- **One QR for the season:** your studio QR points at whichever wedding is live, so one standee works all season. More on Vyavasth as [wedding QR photo delivery software](/features/wedding-qr-photo-delivery-software).
 - **Price:** ₹399 plus GST per event (up to 20,000 photo uploads, live for 3 months), or storage plans from ₹7,499 a year for 75 GB, GST included.
 - **Every feature on every plan:** the only difference on pay per event is delivery in HD or 4K instead of original quality.
 
